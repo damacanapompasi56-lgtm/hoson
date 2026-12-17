@@ -6,30 +6,404 @@
 <title>Hoşon Sütçülük</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#faf4e6;--green:#1f4d3a;--green-soft:#2f6a52;--white:#fff}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--cream);color:var(--green);font-family:'Nunito',system-ui,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
-header{background:var(--green);color:var(--cream);text-align:center;padding:clamp(2.5rem,8vw,5rem) 1rem clamp(2rem,6vw,3.5rem);border-bottom:6px solid var(--cream);box-shadow:0 0 0 2px var(--green)}
-h1{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(2.6rem,11vw,5.5rem);line-height:1.05;letter-spacing:-.02em}
-header p{margin-top:.8rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;font-size:clamp(.75rem,2.5vw,.95rem);opacity:.85}
-main{flex:1;width:100%;max-width:820px;margin:0 auto;padding:clamp(1.25rem,5vw,3rem) 1rem}
-figure{background:var(--white);padding:clamp(.6rem,2vw,1.2rem);border-radius:18px;box-shadow:0 10px 30px rgba(31,77,58,.15)}
-figure img{display:block;width:100%;height:auto;border-radius:10px}
-footer{text-align:center;padding:1.5rem 1rem 2rem;font-size:.9rem;color:var(--green-soft)}
+:root{--gold:#f6c453;--gold-d:#b8731a;--gold-l:#fff1b0;--milk:#fff8ee;--red:#7a1208;--ink:#150404;--fire:#ff7a1a;--mute:#e2c9a8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--milk);background:var(--ink);line-height:1.65;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:
+ radial-gradient(ellipse at 50% -5%,rgba(255,110,20,.45),transparent 55%),
+ radial-gradient(ellipse at 10% 100%,rgba(190,40,10,.45),transparent 50%),
+ radial-gradient(ellipse at 95% 70%,rgba(255,150,30,.18),transparent 45%),
+ linear-gradient(#240707,#0d0202)}
+#embers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;background:none}
+button:disabled{opacity:.4;cursor:default}
+a{color:inherit}
+.gold{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;background:linear-gradient(180deg,var(--gold-l) 0%,var(--gold) 45%,var(--gold-d) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #4a1503) drop-shadow(0 0 16px rgba(255,110,20,.5))}
+
+/* menü */
+#burger{position:fixed;top:12px;left:12px;z-index:30;width:48px;height:48px;border-radius:12px;border:2px solid var(--gold);background:linear-gradient(160deg,#5a0f08,#1c0404);box-shadow:0 0 14px rgba(255,110,20,.45);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+#burger span{display:block;width:22px;height:3px;border-radius:2px;background:var(--gold)}
+#shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+#drawer{position:fixed;top:0;left:0;bottom:0;z-index:50;width:min(82vw,330px);padding:1.2rem 1rem;background:linear-gradient(170deg,#4a0c06,#170303);border-right:2px solid var(--gold);box-shadow:8px 0 30px rgba(0,0,0,.6);transform:translateX(-105%);transition:transform .28s;overflow-y:auto}
+body.open #drawer{transform:none}
+body.open #shade{opacity:1;pointer-events:auto}
+#drawer .brand{font-size:1.5rem;margin:.2rem 0 1.2rem;display:block;text-align:center}
+#drawer nav>a,#drawer nav>button{display:block;width:100%;text-align:left;padding:.85rem 1rem;margin-bottom:.4rem;border-radius:12px;border:1px solid rgba(246,196,83,.35);font-weight:800;font-size:1.05rem;text-decoration:none;background:rgba(0,0,0,.25)}
+#drawer nav .on{background:linear-gradient(90deg,rgba(255,120,20,.35),rgba(246,196,83,.15));border-color:var(--gold);color:var(--gold-l)}
+#sub{max-height:0;overflow:hidden;transition:max-height .3s;margin:-.2rem 0 .4rem .8rem}
+#sub.open{max-height:240px}
+#sub a{display:block;padding:.6rem .9rem;margin-bottom:.3rem;border-left:3px solid var(--gold);background:rgba(0,0,0,.22);border-radius:0 10px 10px 0;text-decoration:none;font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
+.caret{float:right;transition:transform .2s}
+[aria-expanded=true] .caret{transform:rotate(180deg)}
+
+/* genel */
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:4.6rem 1rem 3rem}
+section[hidden]{display:none}
+main>section{scroll-margin-top:6rem}
+section{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2.gold{font-size:clamp(2rem,8vw,3.4rem);text-align:center;line-height:1.1;margin-bottom:.4rem}
+.lead{text-align:center;color:var(--mute);max-width:560px;margin:0 auto 1.6rem}
+.frame{border:2px solid var(--gold);border-radius:18px;background:linear-gradient(160deg,rgba(78,10,6,.88),rgba(22,3,3,.92));box-shadow:0 0 0 4px rgba(130,60,10,.35),0 0 32px rgba(255,100,20,.28),inset 0 0 22px rgba(255,140,40,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.card{padding:1.2rem 1.2rem 1.3rem}
+.card h3{font-size:1.35rem;margin-bottom:.5rem}
+
+/* ana sayfa */
+.hero{text-align:center;padding:.5rem 0 1.4rem}
+.hero h1{line-height:1;font-size:clamp(3.2rem,16vw,7rem)}
+.hero h1 span{display:block}
+.hero h1 span+span{font-size:.58em;letter-spacing:.06em;margin-top:.1em}
+.slogan{display:inline-block;margin-top:1rem;padding:.5rem 1.2rem;border-radius:999px;border:1px solid var(--gold);background:rgba(0,0,0,.35);font-weight:800;color:var(--gold-l);font-size:clamp(.95rem,3.6vw,1.2rem)}
+.afis{max-width:760px;margin:1rem auto 2rem;padding:.6rem}
+.afis img{display:block;width:100%;height:auto;border-radius:10px}
+.story .card p{color:var(--milk)}
+.story .card .em{font-size:1.9rem;display:block;margin-bottom:.2rem}
+
+/* ürünler */
+.items{list-style:none}
+.items li{padding:.38rem 0 .38rem 1.7rem;position:relative;font-weight:700;border-bottom:1px dashed rgba(246,196,83,.2)}
+.items li:last-child{border:0}
+.items li::before{content:"♛";position:absolute;left:0;color:var(--gold);text-shadow:0 0 8px rgba(255,120,20,.8)}
+.note{margin-top:.6rem;font-size:.92rem;color:var(--mute);font-style:italic}
+.wide{grid-column:1/-1}
+.menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.menus div{text-align:center;padding:.9rem .5rem;border-radius:14px;border:1px solid var(--gold);background:radial-gradient(circle at 50% 0%,rgba(255,248,238,.18),rgba(0,0,0,.25));font-weight:800}
+.menus div b{display:block;font-size:1.6rem}
+
+/* şarkılar */
+.song{padding:1.3rem;margin-bottom:1.4rem;scroll-margin-top:5rem}
+.song h3{font-size:clamp(1.3rem,5.4vw,1.9rem);line-height:1.25;overflow-wrap:anywhere;margin-bottom:.5rem}
+.song p{margin-bottom:1rem;color:var(--milk)}
+.track{margin-bottom:.9rem}
+.track b{display:block;margin-bottom:.3rem;color:var(--gold-l)}
+.track audio{width:100%}
+.soon{display:inline-block;padding:.4rem 1.2rem;border-radius:999px;border:1px dashed var(--gold);color:var(--gold-l);font-weight:800}
+
+/* kulak */
+#kulak .app{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+#kulak .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
+#kulak .seg button{padding:.6rem .2rem;border-radius:10px;font-weight:800;line-height:1.2}
+#kulak .seg small{display:block;font-weight:600;color:var(--mute);font-size:.75rem}
+#kulak .seg .on{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#2a0d03}
+#kulak .seg .on small{color:#5a2a08}
+#kulak .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+#kulak .stat{padding:.6rem;text-align:center}
+#kulak .stat b{display:block;font-size:1.4rem;color:var(--gold-l)}
+#kulak .stat span{color:var(--mute);font-size:.75rem}
+#kulak .box{padding:1.4rem 1rem;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+#kulak .dots{display:flex;gap:.5rem}
+.kdot{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(246,196,83,.3);display:grid;place-items:center;font-size:.8rem;color:var(--mute);transition:.12s}
+.kdot.lit{background:var(--gold);color:#2a0d03;transform:scale(1.15);box-shadow:0 0 14px var(--fire)}
+.kdot.off{background:#e0361f;color:#fff;box-shadow:0 0 0 3px rgba(255,90,40,.4)}
+.big{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#2a0d03;font-weight:800;font-size:1.15rem;padding:1rem 2.2rem;border-radius:999px;min-width:200px;box-shadow:0 0 18px rgba(255,120,20,.5)}
+#kmsg{min-height:3rem;text-align:center;font-size:1.05rem;line-height:1.4;color:var(--mute)}
+#kmsg.ok{color:var(--gold-l);font-weight:800}
+#kmsg.bad{color:#ff8a65;font-weight:800}
+#kulak .ans{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+#kulak .ans button{padding:1.1rem;border-radius:16px;font-size:1.15rem;font-weight:800;border:2px solid var(--gold);background:linear-gradient(160deg,#5a0f08,#1c0404)}
+#kulak .ans button:not(:disabled):active{transform:scale(.97)}
+#kulak .acts{display:flex;gap:.6rem}
+#kulak .acts button{flex:1;padding:.8rem;border-radius:14px;border:1px solid var(--gold);font-weight:800;background:rgba(0,0,0,.35)}
+#kulak .acts #knext{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#2a0d03;border:0}
+#kulak .acts button[hidden]{display:none}
+
+footer{position:relative;z-index:1;text-align:center;padding:1rem 1rem 2rem;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){section{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Hoşon Sütçülük</h1>
-  <p>Süt &amp; Süt Ürünleri</p>
-</header>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<button id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<div id="shade"></div>
+
+<aside id="drawer" aria-label="Menü">
+  <strong class="gold brand">Hoşon Sütçülük</strong>
+  <nav>
+    <a href="#ana" data-s="ana">Ana Sayfa</a>
+    <a href="#urunler" data-s="urunler">Ürünlerimiz</a>
+    <a href="#kulak" data-s="kulak">Kulak Antrenmanı</a>
+    <button id="songbtn" data-s="sarkilar" aria-expanded="false">Şarkılar <span class="caret">▾</span></button>
+    <div id="sub">
+      <a href="#sarkilar-biz">Şarkılarımız</a>
+      <a href="#sarkilar-dj">dj. ali qafal a.k.a. prod by. zenox gücü fk</a>
+    </div>
+  </nav>
+</aside>
+
 <main>
-  <figure>
-    <img src="afis.jpg" alt="Hoşon Sütçülük afişi">
-  </figure>
+  <!-- ANA SAYFA -->
+  <section id="ana">
+    <div class="hero">
+      <h1 class="gold"><span>Hoşon</span><span>Sütçülük</span></h1>
+      <div class="slogan">Gerçek İnek Sütü! Doğal Lezzet! · Çiftlikten Sofranıza!</div>
+    </div>
+    <div class="afis frame"><img src="afis.jpg" alt="Hoşon Sütçülük afişi: süt çeşitleri, süt ürünleri, menüler, atıştırmalıklar, içecekler ve tatlılar"></div>
+
+    <div class="grid story">
+      <div class="card frame"><span class="em">🐄</span><h3 class="gold">Çiftlikten sofraya</h3><p>Bizim işimiz basit: inek mutlu, süt taze, sofra şenlikli. Arada uzun hikâye yok, bardak var. Bardak da dolu geliyor.</p></div>
+      <div class="card frame"><span class="em">🥛</span><h3 class="gold">Süt dediğin süt olur</h3><p>Bizde süt sütlüdür, ayran ayranlıdır, kaymak da kaymaklıdır. Kafanız karışmasın diye hepsini afişe yazdık.</p></div>
+      <div class="card frame"><span class="em">🧈</span><h3 class="gold">Kahvaltıya şaka yok</h3><p>Tereyağı ekmeğe koşuyor, kaymak bala yürüyor, siz oturup “bir tane daha” diyorsunuz. Biz karışmıyoruz.</p></div>
+      <div class="card frame"><span class="em">💪</span><h3 class="gold">Afişteki inek formda</h3><p>Pazıları görüyorsunuz. Sebebi belli, ikinci bir şey aramayın: süt içiyor. Siz de içebilirsiniz, ama pazı garantisi vermiyoruz.</p></div>
+      <div class="card frame"><span class="em">🔥</span><h3 class="gold">Lezzet alev alev</h3><p>Afişteki ateş boşuna değil: peynir tabağı, sütlaç, kazandibi derken sofra bir anda şenleniyor. Yangın yok, iştah var.</p></div>
+      <div class="card frame"><span class="em">🧀</span><h3 class="gold">Peynir ayrı bir dünya</h3><p>Çoban peyniri, tulum peyniri, beyaz, kaşar… Hangisi diye sormayın. Biz de seçemedik, hepsini koyduk.</p></div>
+    </div>
+  </section>
+
+  <!-- ÜRÜNLERİMİZ -->
+  <section id="urunler" hidden>
+    <h2 class="gold">Ürünlerimiz</h2>
+    <p class="lead">Afişte ne yazıyorsa o: çiftlikten sofranıza.</p>
+    <div class="grid">
+      <div class="card frame"><h3 class="gold">Süt Çeşitleri</h3>
+        <ul class="items"><li>Çiğ İnek Sütü</li><li>Pastörize Süt</li><li>Günlük Süt</li><li>Laktozsuz Süt</li><li>Organik Süt</li></ul>
+        <p class="note">Her damla bir ineğin gururu.</p></div>
+      <div class="card frame"><h3 class="gold">Süt Ürünleri</h3>
+        <ul class="items"><li>Peynir (Beyaz / Kaşar)</li><li>Yoğurt</li><li>Tereyağı</li><li>Kaymak</li><li>Ayran</li><li>Süt Tozu</li></ul>
+        <p class="note">Sütün kendini aştığı yer.</p></div>
+      <div class="card frame"><h3 class="gold">İçecekler</h3>
+        <ul class="items"><li>Süt</li><li>Ayran</li><li>Kefir</li><li>Sütlaç</li><li>Salep</li></ul>
+        <p class="note">Kaşıkla gelmeyeni de var, kaşıkla gelen de.</p></div>
+      <div class="card frame wide"><h3 class="gold">Menüler</h3>
+        <div class="menus">
+          <div><b>🥛</b>Süt Menü</div>
+          <div><b>🍶</b>Ayran Menü</div>
+          <div><b>🍯</b>Kaymak Menü</div>
+        </div>
+        <p class="note">Seçmek zor, doymak kolay.</p></div>
+      <div class="card frame"><h3 class="gold">Atıştırmalıklar</h3>
+        <ul class="items"><li>Peynir Tabağı</li><li>Kaymak Bal</li><li>Tulum Peyniri</li><li>Çiftlik Yoğurdu</li><li>Tereyağı</li><li>Çoban Peyniri</li></ul>
+        <p class="note">“Bir lokma” yalanıyla başlayan hikâyeler.</p></div>
+      <div class="card frame"><h3 class="gold">Tatlılar</h3>
+        <ul class="items"><li>Sütlaç</li><li>Kazandibi</li><li>Muhallebi</li><li>Keşkül</li></ul>
+        <p class="note">Diyet yarın başlar, biz hep buradayız.</p></div>
+    </div>
+  </section>
+
+  <!-- KULAK ANTRENMANI -->
+  <section id="kulak" hidden>
+    <h2 class="gold">Kulak Antrenmanı</h2>
+    <p class="lead">Melodiyi dinle: bir nota detone mu, yoksa hepsi temiz mi?</p>
+    <div class="app">
+      <div class="seg frame" id="klv">
+        <button data-l="kolay" class="on">Kolay<small>50 cent</small></button>
+        <button data-l="orta">Orta<small>25 cent</small></button>
+        <button data-l="zor">Zor<small>10 cent</small></button>
+      </div>
+      <div class="stats">
+        <div class="stat frame"><b id="ksc">0/0</b><span>Skor</span></div>
+        <div class="stat frame"><b id="kst">0</b><span>Seri</span></div>
+        <div class="stat frame"><b id="kbs">0</b><span>En iyi seri</span></div>
+      </div>
+      <div class="box frame">
+        <div class="dots" id="kdots"></div>
+        <button class="big" id="kplay">Başla</button>
+        <div id="kmsg">Melodiyi dinle, sonra karar ver.</div>
+      </div>
+      <div class="ans">
+        <button id="kclean" disabled>Temiz</button>
+        <button id="koff" disabled>Detone</button>
+      </div>
+      <div class="acts">
+        <button id="kpure" hidden>Temiz hali</button>
+        <button id="knext" hidden>Sonraki ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ŞARKILAR -->
+  <section id="sarkilar" hidden>
+    <h2 class="gold">Şarkılar</h2>
+    <p class="lead">Sofra kurulurken arka planda ne çalacak?</p>
+
+    <div class="song frame" id="sarkilar-biz">
+      <h3 class="gold">Şarkılarımız</h3>
+      <p>Süt kadar taze, kaymak kadar yoğun. Sesi açın, inekler de ritim tutsun.</p>
+      <div id="list-biz"></div>
+    </div>
+
+    <div class="song frame" id="sarkilar-dj">
+      <h3 class="gold">dj. ali qafal a.k.a. prod by. zenox gücü fk</h3>
+      <p>Bas ağır, kaymak kalın. Kulaklar hazırsa kemerler bağlansın.</p>
+      <div id="list-dj"></div>
+    </div>
+  </section>
 </main>
 <footer>© Hoşon Sütçülük</footer>
+
+<script>
+/* ===== Şarkılar: MP3 yollarını buraya ekle, örn. 'sarkilar/dosya.mp3' ===== */
+const SARKILAR={biz:[],dj:[]};
+
+/* ===== Menü + yönlendirme ===== */
+const $=id=>document.getElementById(id);
+const secs=['ana','urunler','kulak','sarkilar'];
+const sub=$('sub'),songbtn=$('songbtn');
+function drawer(open){
+  document.body.classList.toggle('open',open);
+  $('burger').setAttribute('aria-expanded',open);
+}
+$('burger').onclick=()=>drawer(!document.body.classList.contains('open'));
+$('shade').onclick=()=>drawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+document.querySelectorAll('#drawer nav a').forEach(a=>a.addEventListener('click',()=>{
+  if(a.getAttribute('href')===location.hash)route();
+  drawer(false);
+}));
+songbtn.onclick=()=>{
+  const o=!sub.classList.contains('open');
+  sub.classList.toggle('open',o);
+  songbtn.setAttribute('aria-expanded',o);
+  if(o&&!location.hash.startsWith('#sarkilar'))location.hash='sarkilar';
+};
+function route(){
+  const h=location.hash.slice(1)||'ana';
+  const s=h.startsWith('sarkilar')?'sarkilar':(secs.includes(h)?h:'ana');
+  secs.forEach(id=>$(id).hidden=id!==s);
+  document.querySelectorAll('#drawer nav [data-s]').forEach(n=>n.classList.toggle('on',n.dataset.s===s));
+  if(s==='sarkilar'){sub.classList.add('open');songbtn.setAttribute('aria-expanded',true)}
+  const t=$(h);
+  if(t&&h!==s)t.scrollIntoView({behavior:'smooth',block:'start'});
+  else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+
+/* ===== Şarkı listesi ===== */
+function liste(key,id){
+  const box=$(id),arr=SARKILAR[key];
+  if(!arr.length){const p=document.createElement('span');p.className='soon';p.textContent='Yakında';box.appendChild(p);return}
+  arr.forEach(f=>{
+    const d=document.createElement('div');d.className='track';
+    const b=document.createElement('b');
+    b.textContent=decodeURIComponent(f.split('/').pop()).replace(/\.mp3$/i,'').replace(/[_-]+/g,' ');
+    const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=f;
+    d.append(b,a);box.appendChild(d);
+  });
+}
+liste('biz','list-biz');liste('dj','list-dj');
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()}),true);
+
+/* ===== Kor / kıvılcım ===== */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=$('embers'),x=c.getContext('2d');
+  let w,h,P=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight}
+  function mk(init){return{x:Math.random()*w,y:init?Math.random()*h:h+10,r:Math.random()*2.2+.6,v:Math.random()*.7+.25,dx:(Math.random()-.5)*.4,p:Math.random()*6.28,a:Math.random()*.5+.3}}
+  size();addEventListener('resize',size);
+  const n=Math.min(50,Math.floor(innerWidth/14)+14);
+  for(let i=0;i<n;i++)P.push(mk(true));
+  (function loop(){
+    x.clearRect(0,0,w,h);
+    P.forEach((q,i)=>{
+      q.y-=q.v;q.p+=.04;q.x+=q.dx+Math.sin(q.p)*.3;
+      if(q.y<-10)P[i]=mk(false);
+      const f=q.a*(.6+.4*Math.sin(q.p*2));
+      x.beginPath();x.arc(q.x,q.y,q.r,0,6.28);
+      x.fillStyle='rgba(255,'+(130+Math.floor(q.r*30))+',40,'+f+')';
+      x.shadowColor='#ff7a1a';x.shadowBlur=8;x.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ===== Kulak antrenmanı ===== */
+(function(){
+  const CENTS={kolay:50,orta:25,zor:10};
+  const SCALE=[0,2,4,5,7,9,11,12,14];
+  const N=6,D=.5;
+  let ctx,level='kolay',round=null,answered=false,playing=false,heard=false;
+  let score=0,total=0,streak=0,best=0;
+  try{best=+localStorage.getItem('kulakBest')||0}catch(e){}
+  const dots=$('kdots');
+  for(let i=0;i<N;i++){const d=document.createElement('div');d.className='kdot';d.textContent=i+1;dots.appendChild(d)}
+  const rnd=n=>Math.floor(Math.random()*n);
+  const reset=()=>[...dots.children].forEach(d=>d.className='kdot');
+
+  function newRound(){
+    const root=55+rnd(8);
+    let i=3+rnd(3);const notes=[];
+    for(let k=0;k<N;k++){
+      notes.push(root+SCALE[i]);
+      i=Math.max(0,Math.min(SCALE.length-1,i+[-2,-1,1,2][rnd(4)]));
+    }
+    const off=Math.random()<.5;
+    round={notes,idx:off?1+rnd(N-1):-1,cents:off?CENTS[level]*(Math.random()<.5?-1:1):0};
+    answered=false;heard=false;reset();
+  }
+
+  function play(clean){
+    if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended')ctx.resume();
+    const t0=ctx.currentTime+.1;
+    playing=true;ui();
+    round.notes.forEach((m,k)=>{
+      const c=(!clean&&k===round.idx)?round.cents:0;
+      const f=440*Math.pow(2,(m-69)/12);
+      const t=t0+k*D;
+      const g=ctx.createGain();g.connect(ctx.destination);
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(.3,t+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+D*.95);
+      [['triangle',1,1],['sine',2,.3]].forEach(([type,mul,vol])=>{
+        const o=ctx.createOscillator(),og=ctx.createGain();
+        o.type=type;o.frequency.value=f*mul;o.detune.value=c;
+        og.gain.value=vol;o.connect(og);og.connect(g);
+        o.start(t);o.stop(t+D);
+      });
+      setTimeout(()=>{
+        const d=dots.children[k];d.classList.add('lit');
+        setTimeout(()=>d.classList.remove('lit'),D*800);
+      },(t-ctx.currentTime)*1000);
+    });
+    setTimeout(()=>{playing=false;heard=true;ui()},(t0-ctx.currentTime+N*D)*1000);
+  }
+
+  function ui(){
+    $('kplay').disabled=playing;
+    $('kplay').textContent=!round?'Başla':(playing?'Çalıyor…':'Tekrar dinle');
+    $('kclean').disabled=$('koff').disabled=!round||!heard||answered||playing;
+    $('knext').hidden=!answered;
+    $('kpure').hidden=!(answered&&round.idx>=0);
+    $('kpure').disabled=$('knext').disabled=playing;
+    $('ksc').textContent=score+'/'+total;
+    $('kst').textContent=streak;
+    $('kbs').textContent=best;
+  }
+  function msg(t,c){const m=$('kmsg');m.textContent=t;m.className=c||''}
+
+  function answer(guessOff){
+    const isOff=round.idx>=0,ok=guessOff===isOff;
+    answered=true;total++;
+    if(ok){score++;streak++;if(streak>best){best=streak;try{localStorage.setItem('kulakBest',best)}catch(e){}}}
+    else streak=0;
+    const pre=ok?'✓ Doğru! ':'✗ Yanlış. ';
+    if(isOff){
+      dots.children[round.idx].classList.add('off');
+      msg(pre+(round.idx+1)+'. nota '+Math.abs(round.cents)+' cent '+(round.cents>0?'yüksek':'alçak')+' çalındı.',ok?'ok':'bad');
+    }else msg(pre+'Melodi temizdi.',ok?'ok':'bad');
+    ui();
+  }
+
+  $('kplay').onclick=()=>{if(!round){newRound();msg('Dinle…')}play(false)};
+  $('kclean').onclick=()=>answer(false);
+  $('koff').onclick=()=>answer(true);
+  $('kpure').onclick=()=>play(true);
+  $('knext').onclick=()=>{newRound();msg('Dinle…');ui();play(false)};
+  $('klv').onclick=e=>{
+    const b=e.target.closest('button');if(!b||playing)return;
+    level=b.dataset.l;
+    [...$('klv').children].forEach(x=>x.classList.toggle('on',x===b));
+    round=null;answered=false;heard=false;reset();
+    msg('Seviye değişti. Başlamak için dinle.');ui();
+  };
+  ui();
+})();
+</script>
 </body>
 </html>
