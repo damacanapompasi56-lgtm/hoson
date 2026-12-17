@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulak Antrenmanı</title>
+<style>
+:root{--bg:#13161f;--card:#1c2030;--line:#2b3148;--text:#eef0f7;--mute:#8d94ad;--acc:#f5b942;--ok:#4cc38a;--bad:#ef5f6b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% -10%,#232a44,var(--bg) 60%);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:1.2rem}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.35;cursor:default}
+.app{width:100%;max-width:460px;display:flex;flex-direction:column;gap:1rem}
+h1{font-size:1.6rem;text-align:center;letter-spacing:-.01em}
+.sub{text-align:center;color:var(--mute);font-size:.95rem;margin-top:-.6rem}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{background:none;padding:.6rem .2rem;border-radius:10px;font-weight:600;line-height:1.2}
+.seg button small{display:block;font-weight:400;color:var(--mute);font-size:.75rem}
+.seg button.on{background:var(--acc);color:#1a1a1a}
+.seg button.on small{color:#4a3a10}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem;text-align:center}
+.stat b{display:block;font-size:1.4rem}
+.stat span{color:var(--mute);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.4rem 1rem;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.dots{display:flex;gap:.6rem}
+.dot{width:38px;height:38px;border-radius:50%;background:#262c42;display:grid;place-items:center;font-size:.8rem;color:var(--mute);transition:.12s}
+.dot.lit{background:var(--acc);color:#1a1a1a;transform:scale(1.15)}
+.dot.off{background:var(--bad);color:#fff;box-shadow:0 0 0 3px rgba(239,95,107,.3)}
+.play{background:var(--acc);color:#1a1a1a;font-weight:700;font-size:1.15rem;padding:1rem 2.2rem;border-radius:999px;min-width:200px}
+.msg{min-height:3rem;text-align:center;font-size:1.05rem;line-height:1.4;color:var(--mute)}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.ans button{padding:1.1rem;border-radius:16px;font-size:1.15rem;font-weight:700;background:var(--card);border:2px solid var(--line)}
+.ans button:not(:disabled):active{transform:scale(.97)}
+.acts{display:flex;gap:.6rem}
+.acts button{flex:1;padding:.8rem;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.acts #next{background:var(--ok);color:#10261c;border:0}
+.acts button[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Kulak Antrenmanı</h1>
+  <p class="sub">Melodide detone nota var mı?</p>
+
+  <div class="seg" id="lv">
+    <button data-l="kolay" class="on">Kolay<small>50 cent</small></button>
+    <button data-l="orta">Orta<small>25 cent</small></button>
+    <button data-l="zor">Zor<small>10 cent</small></button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="sc">0/0</b><span>Skor</span></div>
+    <div class="stat"><b id="st">0</b><span>Seri</span></div>
+    <div class="stat"><b id="bs">0</b><span>En iyi seri</span></div>
+  </div>
+
+  <div class="card">
+    <div class="dots" id="dots"></div>
+    <button class="play" id="play">Başla</button>
+    <div class="msg" id="msg">Melodiyi dinle, sonra karar ver.</div>
+  </div>
+
+  <div class="ans">
+    <button id="clean" disabled>Temiz</button>
+    <button id="off" disabled>Detone</button>
+  </div>
+
+  <div class="acts">
+    <button id="pure" hidden>Temiz hali</button>
+    <button id="next" hidden>Sonraki ▶</button>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CENTS={kolay:50,orta:25,zor:10};
+const SCALE=[0,2,4,5,7,9,11,12,14];
+const N=6, D=.5;
+let ctx,level='kolay',round=null,answered=false,playing=false,heard=false;
+let score=0,total=0,streak=0,best=0;
+try{best=+localStorage.getItem('kulakBest')||0}catch(e){}
+
+const dots=$('dots');
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='dot';d.textContent=i+1;dots.appendChild(d)}
+
+function rnd(n){return Math.floor(Math.random()*n)}
+
+function newRound(){
+  const root=55+rnd(8);
+  let i=3+rnd(3);
+  const notes=[];
+  for(let k=0;k<N;k++){
+    notes.push(root+SCALE[i]);
+    const step=[-2,-1,1,2][rnd(4)];
+    i=Math.max(0,Math.min(SCALE.length-1,i+step));
+  }
+  const off=Math.random()<.5;
+  round={notes,idx:off?1+rnd(N-1):-1,cents:off?CENTS[level]*(Math.random()<.5?-1:1):0};
+  answered=false;heard=false;
+  [...dots.children].forEach(d=>d.className='dot');
+}
+
+function play(clean){
+  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(ctx.state==='suspended')ctx.resume();
+  const t0=ctx.currentTime+.1;
+  playing=true;ui();
+  round.notes.forEach((m,k)=>{
+    const c=(!clean&&k===round.idx)?round.cents:0;
+    const f=440*Math.pow(2,(m-69)/12);
+    const t=t0+k*D;
+    const g=ctx.createGain();
+    g.connect(ctx.destination);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(.3,t+.02);
+    g.gain.exponentialRampToValueAtTime(.001,t+D*.95);
+    [['triangle',1,1],['sine',2,.3]].forEach(([type,mul,vol])=>{
+      const o=ctx.createOscillator(),og=ctx.createGain();
+      o.type=type;o.frequency.value=f*mul;o.detune.value=c;
+      og.gain.value=vol;
+      o.connect(og);og.connect(g);
+      o.start(t);o.stop(t+D);
+    });
+    setTimeout(()=>{
+      const d=dots.children[k];
+      d.classList.add('lit');
+      setTimeout(()=>d.classList.remove('lit'),D*800);
+    },(t-ctx.currentTime)*1000);
+  });
+  setTimeout(()=>{playing=false;heard=true;ui()},(t0-ctx.currentTime+N*D)*1000);
+}
+
+function ui(){
+  $('play').disabled=playing;
+  $('play').textContent=!round?'Başla':(playing?'Çalıyor…':'Tekrar dinle');
+  $('clean').disabled=$('off').disabled=!round||!heard||answered||playing;
+  $('next').hidden=!answered;
+  $('pure').hidden=!(answered&&round.idx>=0);
+  $('pure').disabled=playing;
+  $('next').disabled=playing;
+  $('sc').textContent=score+'/'+total;
+  $('st').textContent=streak;
+  $('bs').textContent=best;
+}
+
+function msg(t,c){const m=$('msg');m.textContent=t;m.className='msg '+(c||'')}
+
+function answer(guessOff){
+  const isOff=round.idx>=0;
+  const ok=guessOff===isOff;
+  answered=true;total++;
+  if(ok){score++;streak++;if(streak>best){best=streak;try{localStorage.setItem('kulakBest',best)}catch(e){}}}
+  else streak=0;
+  if(isOff){
+    dots.children[round.idx].classList.add('off');
+    const dir=round.cents>0?'yüksek':'alçak';
+    msg((ok?'Doğru! ':'Yanlış. ')+(round.idx+1)+'. nota '+Math.abs(round.cents)+' cent '+dir+' çalındı.',ok?'ok':'bad');
+  }else{
+    msg(ok?'Doğru! Melodi temizdi.':'Yanlış. Melodi temizdi.',ok?'ok':'bad');
+  }
+  ui();
+}
+
+$('play').onclick=()=>{
+  if(!round){newRound();msg('Dinle…')}
+  play(false);
+};
+$('clean').onclick=()=>answer(false);
+$('off').onclick=()=>answer(true);
+$('pure').onclick=()=>play(true);
+$('next').onclick=()=>{newRound();msg('Dinle…');ui();play(false)};
+$('lv').onclick=e=>{
+  const b=e.target.closest('button');if(!b||playing)return;
+  level=b.dataset.l;
+  [...$('lv').children].forEach(x=>x.classList.toggle('on',x===b));
+  round=null;answered=false;heard=false;
+  [...dots.children].forEach(d=>d.className='dot');
+  msg('Seviye değişti. Başlamak için dinle.');ui();
+};
+ui();
+</script>
+</body>
+</html>
