@@ -3,406 +3,394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hoşon Sütçülük</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Ana Sayfa</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#f6c453;--gold-d:#b8731a;--gold-l:#fff1b0;--milk:#fff8ee;--red:#7a1208;--ink:#150404;--fire:#ff7a1a;--mute:#e2c9a8}
+:root{--bg:#0b0c10;--card:#15171e;--line:#272a35;--text:#eceef3;--mute:#969bab;--acc:#a9b8ff;--gold:#f6c453;--gold-l:#fff1b0;--gold-d:#b8731a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:'Nunito',system-ui,sans-serif;color:var(--milk);background:var(--ink);line-height:1.65;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:0;background:
- radial-gradient(ellipse at 50% -5%,rgba(255,110,20,.45),transparent 55%),
- radial-gradient(ellipse at 10% 100%,rgba(190,40,10,.45),transparent 50%),
- radial-gradient(ellipse at 95% 70%,rgba(255,150,30,.18),transparent 45%),
- linear-gradient(#240707,#0d0202)}
-#embers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;background:none}
-button:disabled{opacity:.4;cursor:default}
-a{color:inherit}
-.gold{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;background:linear-gradient(180deg,var(--gold-l) 0%,var(--gold) 45%,var(--gold-d) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #4a1503) drop-shadow(0 0 16px rgba(255,110,20,.5))}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.35;cursor:default}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
-/* menü */
-#burger{position:fixed;top:12px;left:12px;z-index:30;width:48px;height:48px;border-radius:12px;border:2px solid var(--gold);background:linear-gradient(160deg,#5a0f08,#1c0404);box-shadow:0 0 14px rgba(255,110,20,.45);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
-#burger span{display:block;width:22px;height:3px;border-radius:2px;background:var(--gold)}
+#burger{position:fixed;top:12px;left:12px;z-index:30;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+#burger span{width:20px;height:2px;background:var(--text)}
 #shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
-#drawer{position:fixed;top:0;left:0;bottom:0;z-index:50;width:min(82vw,330px);padding:1.2rem 1rem;background:linear-gradient(170deg,#4a0c06,#170303);border-right:2px solid var(--gold);box-shadow:8px 0 30px rgba(0,0,0,.6);transform:translateX(-105%);transition:transform .28s;overflow-y:auto}
-body.open #drawer{transform:none}
+#drawer{position:fixed;inset:0 auto 0 0;z-index:50;width:min(82vw,300px);padding:4rem 1rem 1rem;background:#101218;border-right:1px solid var(--line);transform:translateX(-101%);visibility:hidden;transition:transform .28s,visibility .28s;overflow-y:auto}
+#drawer a{display:block;padding:.8rem 1rem;border-radius:10px;font-weight:500}
+#drawer a:hover,#drawer a.on{background:var(--card)}
+#drawer a.on{color:var(--acc)}
+body.open #drawer{transform:none;visibility:visible}
 body.open #shade{opacity:1;pointer-events:auto}
-#drawer .brand{font-size:1.5rem;margin:.2rem 0 1.2rem;display:block;text-align:center}
-#drawer nav>a,#drawer nav>button{display:block;width:100%;text-align:left;padding:.85rem 1rem;margin-bottom:.4rem;border-radius:12px;border:1px solid rgba(246,196,83,.35);font-weight:800;font-size:1.05rem;text-decoration:none;background:rgba(0,0,0,.25)}
-#drawer nav .on{background:linear-gradient(90deg,rgba(255,120,20,.35),rgba(246,196,83,.15));border-color:var(--gold);color:var(--gold-l)}
-#sub{max-height:0;overflow:hidden;transition:max-height .3s;margin:-.2rem 0 .4rem .8rem}
-#sub.open{max-height:240px}
-#sub a{display:block;padding:.6rem .9rem;margin-bottom:.3rem;border-left:3px solid var(--gold);background:rgba(0,0,0,.22);border-radius:0 10px 10px 0;text-decoration:none;font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
-.caret{float:right;transition:transform .2s}
-[aria-expanded=true] .caret{transform:rotate(180deg)}
 
-/* genel */
-main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:4.6rem 1rem 3rem}
-section[hidden]{display:none}
+main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:5rem 1rem 3rem}
 main>section{scroll-margin-top:6rem}
-section{animation:fade .45s ease}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-h2.gold{font-size:clamp(2rem,8vw,3.4rem);text-align:center;line-height:1.1;margin-bottom:.4rem}
-.lead{text-align:center;color:var(--mute);max-width:560px;margin:0 auto 1.6rem}
-.frame{border:2px solid var(--gold);border-radius:18px;background:linear-gradient(160deg,rgba(78,10,6,.88),rgba(22,3,3,.92));box-shadow:0 0 0 4px rgba(130,60,10,.35),0 0 32px rgba(255,100,20,.28),inset 0 0 22px rgba(255,140,40,.08)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
-.card{padding:1.2rem 1.2rem 1.3rem}
-.card h3{font-size:1.35rem;margin-bottom:.5rem}
+h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:.5rem}
+h2{font-size:1.3rem;margin:2rem 0 .8rem}
+.lead{color:var(--mute);margin-bottom:1.6rem;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.card p,.card small{color:var(--mute);display:block}
+a.card{transition:border-color .2s,transform .2s}
+a.card:hover{border-color:var(--acc);transform:translateY(-3px)}
 
-/* ana sayfa */
-.hero{text-align:center;padding:.5rem 0 1.4rem}
-.hero h1{line-height:1;font-size:clamp(3.2rem,16vw,7rem)}
-.hero h1 span{display:block}
-.hero h1 span+span{font-size:.58em;letter-spacing:.06em;margin-top:.1em}
-.slogan{display:inline-block;margin-top:1rem;padding:.5rem 1.2rem;border-radius:999px;border:1px solid var(--gold);background:rgba(0,0,0,.35);font-weight:800;color:var(--gold-l);font-size:clamp(.95rem,3.6vw,1.2rem)}
-.afis{max-width:760px;margin:1rem auto 2rem;padding:.6rem}
-.afis img{display:block;width:100%;height:auto;border-radius:10px}
-.story .card p{color:var(--milk)}
-.story .card .em{font-size:1.9rem;display:block;margin-bottom:.2rem}
-
-/* ürünler */
-.items{list-style:none}
-.items li{padding:.38rem 0 .38rem 1.7rem;position:relative;font-weight:700;border-bottom:1px dashed rgba(246,196,83,.2)}
-.items li:last-child{border:0}
-.items li::before{content:"♛";position:absolute;left:0;color:var(--gold);text-shadow:0 0 8px rgba(255,120,20,.8)}
-.note{margin-top:.6rem;font-size:.92rem;color:var(--mute);font-style:italic}
-.wide{grid-column:1/-1}
-.menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
-.menus div{text-align:center;padding:.9rem .5rem;border-radius:14px;border:1px solid var(--gold);background:radial-gradient(circle at 50% 0%,rgba(255,248,238,.18),rgba(0,0,0,.25));font-weight:800}
-.menus div b{display:block;font-size:1.6rem}
-
-/* şarkılar */
-.song{padding:1.3rem;margin-bottom:1.4rem;scroll-margin-top:5rem}
-.song h3{font-size:clamp(1.3rem,5.4vw,1.9rem);line-height:1.25;overflow-wrap:anywhere;margin-bottom:.5rem}
-.song p{margin-bottom:1rem;color:var(--milk)}
-.track{margin-bottom:.9rem}
-.track b{display:block;margin-bottom:.3rem;color:var(--gold-l)}
-.track audio{width:100%}
-.soon{display:inline-block;padding:.4rem 1.2rem;border-radius:999px;border:1px dashed var(--gold);color:var(--gold-l);font-weight:800}
+/* Hoşon: alevli tema yalnız burada */
+body.hoson{background:linear-gradient(#240707,#0d0202) fixed}
+body.hoson::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% -5%,rgba(255,110,20,.45),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(190,40,10,.45),transparent 50%)}
+#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+body.hoson #embers{display:block}
+.gold{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;letter-spacing:0;background:linear-gradient(180deg,var(--gold-l),var(--gold) 45%,var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #4a1503) drop-shadow(0 0 14px rgba(255,110,20,.5))}
+#hoson{color:#fff8ee}
+#hoson>h1{text-align:center;font-size:clamp(2.8rem,13vw,6rem);margin-bottom:1rem}
+#hoson h1 span{display:block}
+#hoson .card{border:2px solid var(--gold);background:linear-gradient(160deg,rgba(78,10,6,.9),rgba(22,3,3,.93));box-shadow:0 0 28px rgba(255,100,20,.25)}
+#hoson .card p{color:#fff8ee}
+.afis{max-width:760px;margin:0 auto 1rem;padding:.6rem!important}
+.afis img{display:block;width:100%;border-radius:10px}
+.joke{max-width:760px;margin:0 auto;text-align:center}
+#hoson ul{list-style:none}
+#hoson li{padding:.3rem 0;font-weight:600;border-bottom:1px dashed rgba(246,196,83,.2)}
+#hoson li::before{content:"♛ ";color:var(--gold)}
 
 /* kulak */
-#kulak .app{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
-#kulak .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
-#kulak .seg button{padding:.6rem .2rem;border-radius:10px;font-weight:800;line-height:1.2}
-#kulak .seg small{display:block;font-weight:600;color:var(--mute);font-size:.75rem}
-#kulak .seg .on{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#2a0d03}
-#kulak .seg .on small{color:#5a2a08}
-#kulak .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-#kulak .stat{padding:.6rem;text-align:center}
-#kulak .stat b{display:block;font-size:1.4rem;color:var(--gold-l)}
-#kulak .stat span{color:var(--mute);font-size:.75rem}
-#kulak .box{padding:1.4rem 1rem;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
-#kulak .dots{display:flex;gap:.5rem}
-.kdot{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(246,196,83,.3);display:grid;place-items:center;font-size:.8rem;color:var(--mute);transition:.12s}
-.kdot.lit{background:var(--gold);color:#2a0d03;transform:scale(1.15);box-shadow:0 0 14px var(--fire)}
-.kdot.off{background:#e0361f;color:#fff;box-shadow:0 0 0 3px rgba(255,90,40,.4)}
-.big{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#2a0d03;font-weight:800;font-size:1.15rem;padding:1rem 2.2rem;border-radius:999px;min-width:200px;box-shadow:0 0 18px rgba(255,120,20,.5)}
-#kmsg{min-height:3rem;text-align:center;font-size:1.05rem;line-height:1.4;color:var(--mute)}
-#kmsg.ok{color:var(--gold-l);font-weight:800}
-#kmsg.bad{color:#ff8a65;font-weight:800}
-#kulak .ans{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-#kulak .ans button{padding:1.1rem;border-radius:16px;font-size:1.15rem;font-weight:800;border:2px solid var(--gold);background:linear-gradient(160deg,#5a0f08,#1c0404)}
-#kulak .ans button:not(:disabled):active{transform:scale(.97)}
-#kulak .acts{display:flex;gap:.6rem}
-#kulak .acts button{flex:1;padding:.8rem;border-radius:14px;border:1px solid var(--gold);font-weight:800;background:rgba(0,0,0,.35)}
-#kulak .acts #knext{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#2a0d03;border:0}
-#kulak .acts button[hidden]{display:none}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.6rem;margin-bottom:1rem}
+.tabs button,.pill{white-space:nowrap;padding:.5rem 1rem;border-radius:99px;border:1px solid var(--line);font-weight:500}
+.tabs .on,.pill.on,.primary{background:var(--acc);border-color:var(--acc);color:#10142a}
+.app{max-width:520px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.primary{padding:.8rem 1.6rem;border-radius:99px;font-weight:600}
+.ans button{flex:1 1 90px;padding:.85rem .5rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.ans .right{border-color:#5fd39b;color:#5fd39b;opacity:1}
+.ans .wrong{border-color:#ff7b86;color:#ff7b86;opacity:1}
+.dots{display:flex;gap:.5rem;justify-content:center}
+.dot{width:36px;height:36px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:.8rem}
+.dot.lit{background:var(--acc);color:#10142a}
+.dot.off{background:#ff7b86;color:#10142a}
+.msg{min-height:3.2rem;color:var(--mute)}
+.warn{font-size:.85rem;color:var(--mute);margin-bottom:1rem;text-align:center}
+.warn input{vertical-align:middle;accent-color:var(--acc);width:110px}
 
-footer{position:relative;z-index:1;text-align:center;padding:1rem 1rem 2rem;color:var(--mute);font-size:.9rem}
-@media (prefers-reduced-motion:reduce){section{animation:none}html{scroll-behavior:auto}}
+/* şarkılar */
+#sarkilar::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(116,92,255,.28),transparent 45%),radial-gradient(circle at 90% 75%,rgba(0,190,190,.18),transparent 45%)}
+#sarkilar h2{font-size:clamp(1.5rem,5vw,2.2rem);letter-spacing:-.02em;margin:2.6rem 0 .2rem;overflow-wrap:anywhere}
+.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:1.2rem;margin-top:1.2rem}
+.track{padding:.8rem;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:transform .4s,background .4s,box-shadow .4s}
+.track:hover{transform:translateY(-8px);background:rgba(255,255,255,.1);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.cover{aspect-ratio:1;border-radius:16px;margin-bottom:.8rem;background:linear-gradient(135deg,#5b4bd6,#1b1e3a 55%,#0f7c80) center/cover;display:grid;place-items:end;padding:.8rem;transition:filter .4s}
+.cover::after{content:"▶";width:48px;height:48px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:.3s}
+a.track:hover .cover::after,a.track:focus-visible .cover::after{opacity:1;transform:none}
+a.track:hover .cover{filter:brightness(1.12)}
+.track b,.track small{display:block;padding:0 .3rem;overflow-wrap:anywhere}
+.track small{color:var(--mute)}
+#sarkilar>h1{font-size:clamp(3rem,14vw,7rem);letter-spacing:-.05em;background:linear-gradient(120deg,#fff 20%,#b9a8ff 60%,#6fe3e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tracks{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:1.6rem}
+.track{position:relative;overflow:hidden;animation:up .7s backwards}
+.track:nth-child(3n+2){animation-delay:.1s}
+.track:nth-child(3n){animation-delay:.2s}
+.track::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.13) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s}
+.track:hover::after{transform:translateX(120%)}
+.cover{box-shadow:0 18px 40px rgba(0,0,0,.45);transition:filter .4s,transform .4s}
+.track:hover .cover{transform:scale(1.025)}
+div.track:nth-child(3n+2) .cover{filter:hue-rotate(45deg)}
+div.track:nth-child(3n) .cover{filter:hue-rotate(-60deg)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="embers" aria-hidden="true"></canvas>
-
-<button id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<button id="burger" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 <div id="shade"></div>
-
-<aside id="drawer" aria-label="Menü">
-  <strong class="gold brand">Hoşon Sütçülük</strong>
-  <nav>
-    <a href="#ana" data-s="ana">Ana Sayfa</a>
-    <a href="#urunler" data-s="urunler">Ürünlerimiz</a>
-    <a href="#kulak" data-s="kulak">Kulak Antrenmanı</a>
-    <button id="songbtn" data-s="sarkilar" aria-expanded="false">Şarkılar <span class="caret">▾</span></button>
-    <div id="sub">
-      <a href="#sarkilar-biz">Şarkılarımız</a>
-      <a href="#sarkilar-dj">dj. ali qafal a.k.a. prod by. zenox gücü fk</a>
-    </div>
-  </nav>
-</aside>
+<nav id="drawer" aria-label="Menü">
+  <a href="#ana">Ana Sayfa</a>
+  <a href="#hoson">Hoşon Sütçülük</a>
+  <a href="#kulak">Kulak Geliştirme</a>
+  <a href="#sarkilar">Şarkılar</a>
+  <a href="https://kindnetai.com" target="_blank" rel="noopener">KindNet AI ↗</a>
+</nav>
 
 <main>
-  <!-- ANA SAYFA -->
-  <section id="ana">
-    <div class="hero">
-      <h1 class="gold"><span>Hoşon</span><span>Sütçülük</span></h1>
-      <div class="slogan">Gerçek İnek Sütü! Doğal Lezzet! · Çiftlikten Sofranıza!</div>
-    </div>
-    <div class="afis frame"><img src="afis.jpg" alt="Hoşon Sütçülük afişi: süt çeşitleri, süt ürünleri, menüler, atıştırmalıklar, içecekler ve tatlılar"></div>
+<section id="ana">
+  <h1>Hoş geldiniz</h1>
+  <p class="lead">Nereden başlamak istersiniz?</p>
+  <div class="grid">
+    <a class="card" href="#hoson"><h3>Hoşon Sütçülük</h3><p>Afiş ve ürünler</p></a>
+    <a class="card" href="#kulak"><h3>Kulak Geliştirme</h3><p>Oyunlar ve kurslar</p></a>
+    <a class="card" href="#sarkilar"><h3>Şarkılar</h3><p>İki koleksiyon</p></a>
+    <a class="card" href="https://kindnetai.com" target="_blank" rel="noopener"><h3>KindNet AI ↗</h3><p>Yeni sekmede açılır</p></a>
+  </div>
+</section>
 
-    <div class="grid story">
-      <div class="card frame"><span class="em">🐄</span><h3 class="gold">Çiftlikten sofraya</h3><p>Bizim işimiz basit: inek mutlu, süt taze, sofra şenlikli. Arada uzun hikâye yok, bardak var. Bardak da dolu geliyor.</p></div>
-      <div class="card frame"><span class="em">🥛</span><h3 class="gold">Süt dediğin süt olur</h3><p>Bizde süt sütlüdür, ayran ayranlıdır, kaymak da kaymaklıdır. Kafanız karışmasın diye hepsini afişe yazdık.</p></div>
-      <div class="card frame"><span class="em">🧈</span><h3 class="gold">Kahvaltıya şaka yok</h3><p>Tereyağı ekmeğe koşuyor, kaymak bala yürüyor, siz oturup “bir tane daha” diyorsunuz. Biz karışmıyoruz.</p></div>
-      <div class="card frame"><span class="em">💪</span><h3 class="gold">Afişteki inek formda</h3><p>Pazıları görüyorsunuz. Sebebi belli, ikinci bir şey aramayın: süt içiyor. Siz de içebilirsiniz, ama pazı garantisi vermiyoruz.</p></div>
-      <div class="card frame"><span class="em">🔥</span><h3 class="gold">Lezzet alev alev</h3><p>Afişteki ateş boşuna değil: peynir tabağı, sütlaç, kazandibi derken sofra bir anda şenleniyor. Yangın yok, iştah var.</p></div>
-      <div class="card frame"><span class="em">🧀</span><h3 class="gold">Peynir ayrı bir dünya</h3><p>Çoban peyniri, tulum peyniri, beyaz, kaşar… Hangisi diye sormayın. Biz de seçemedik, hepsini koyduk.</p></div>
-    </div>
-  </section>
+<section id="hoson" hidden>
+  <h1 class="gold"><span>Hoşon</span><span>Sütçülük</span></h1>
+  <div class="card afis"><img src="afis.jpg" alt="Hoşon Sütçülük afişi"></div>
+  <div class="card joke"><h3 class="gold">Afişteki inek formda</h3><p>Pazıları görüyorsunuz. Sebebi belli, ikinci bir şey aramayın: süt içiyor. Siz de içebilirsiniz, ama pazı garantisi vermiyoruz.</p></div>
+  <h2 class="gold">Ürünlerimiz</h2>
+  <div class="grid" id="urunler"></div>
+</section>
 
-  <!-- ÜRÜNLERİMİZ -->
-  <section id="urunler" hidden>
-    <h2 class="gold">Ürünlerimiz</h2>
-    <p class="lead">Afişte ne yazıyorsa o: çiftlikten sofranıza.</p>
-    <div class="grid">
-      <div class="card frame"><h3 class="gold">Süt Çeşitleri</h3>
-        <ul class="items"><li>Çiğ İnek Sütü</li><li>Pastörize Süt</li><li>Günlük Süt</li><li>Laktozsuz Süt</li><li>Organik Süt</li></ul>
-        <p class="note">Her damla bir ineğin gururu.</p></div>
-      <div class="card frame"><h3 class="gold">Süt Ürünleri</h3>
-        <ul class="items"><li>Peynir (Beyaz / Kaşar)</li><li>Yoğurt</li><li>Tereyağı</li><li>Kaymak</li><li>Ayran</li><li>Süt Tozu</li></ul>
-        <p class="note">Sütün kendini aştığı yer.</p></div>
-      <div class="card frame"><h3 class="gold">İçecekler</h3>
-        <ul class="items"><li>Süt</li><li>Ayran</li><li>Kefir</li><li>Sütlaç</li><li>Salep</li></ul>
-        <p class="note">Kaşıkla gelmeyeni de var, kaşıkla gelen de.</p></div>
-      <div class="card frame wide"><h3 class="gold">Menüler</h3>
-        <div class="menus">
-          <div><b>🥛</b>Süt Menü</div>
-          <div><b>🍶</b>Ayran Menü</div>
-          <div><b>🍯</b>Kaymak Menü</div>
-        </div>
-        <p class="note">Seçmek zor, doymak kolay.</p></div>
-      <div class="card frame"><h3 class="gold">Atıştırmalıklar</h3>
-        <ul class="items"><li>Peynir Tabağı</li><li>Kaymak Bal</li><li>Tulum Peyniri</li><li>Çiftlik Yoğurdu</li><li>Tereyağı</li><li>Çoban Peyniri</li></ul>
-        <p class="note">“Bir lokma” yalanıyla başlayan hikâyeler.</p></div>
-      <div class="card frame"><h3 class="gold">Tatlılar</h3>
-        <ul class="items"><li>Sütlaç</li><li>Kazandibi</li><li>Muhallebi</li><li>Keşkül</li></ul>
-        <p class="note">Diyet yarın başlar, biz hep buradayız.</p></div>
-    </div>
-  </section>
+<section id="kulak" hidden>
+  <h1>Kulak Geliştirme</h1>
+  <p class="warn">🎧 Kulaklık kullanın ve sesi kısık başlayın. Ses <input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Ses seviyesi"></p>
+  <div class="tabs" id="tabs"><button data-g="detone" class="on">Detone</button><button data-g="pan">Pan Pusulası</button><button data-g="freq">Frekans Avı</button><button data-g="comp">Sıkışma Dedektifi</button><button data-g="gain">Kaç dB?</button><button data-g="kurs">Kurslar</button></div>
 
-  <!-- KULAK ANTRENMANI -->
-  <section id="kulak" hidden>
-    <h2 class="gold">Kulak Antrenmanı</h2>
-    <p class="lead">Melodiyi dinle: bir nota detone mu, yoksa hepsi temiz mi?</p>
-    <div class="app">
-      <div class="seg frame" id="klv">
-        <button data-l="kolay" class="on">Kolay<small>50 cent</small></button>
-        <button data-l="orta">Orta<small>25 cent</small></button>
-        <button data-l="zor">Zor<small>10 cent</small></button>
-      </div>
-      <div class="stats">
-        <div class="stat frame"><b id="ksc">0/0</b><span>Skor</span></div>
-        <div class="stat frame"><b id="kst">0</b><span>Seri</span></div>
-        <div class="stat frame"><b id="kbs">0</b><span>En iyi seri</span></div>
-      </div>
-      <div class="box frame">
-        <div class="dots" id="kdots"></div>
-        <button class="big" id="kplay">Başla</button>
-        <div id="kmsg">Melodiyi dinle, sonra karar ver.</div>
-      </div>
-      <div class="ans">
-        <button id="kclean" disabled>Temiz</button>
-        <button id="koff" disabled>Detone</button>
-      </div>
-      <div class="acts">
-        <button id="kpure" hidden>Temiz hali</button>
-        <button id="knext" hidden>Sonraki ▶</button>
-      </div>
-    </div>
-  </section>
+  <div class="app card" id="detone">
+    <div class="row" id="mode"><button class="pill on" data-m="">Antrenman</button><button class="pill" data-m="1">Challenge (10 soru)</button></div>
+    <div class="row" id="level"><button class="pill on" data-c="50">50 cent</button><button class="pill" data-c="25">25 cent</button><button class="pill" data-c="10">10 cent</button></div>
+    <b id="dscore"></b>
+    <div class="dots" id="dots"></div>
+    <div class="row"><button class="primary" id="dplay">Başla</button></div>
+    <div class="msg" id="dmsg" aria-live="polite"></div>
+    <div class="row ans" id="dans"><button>Temiz</button><button>Detone</button></div>
+    <div class="row"><button class="pill" id="dpure">Temiz hali</button><button class="pill" id="dnext">Sonraki</button></div>
+  </div>
 
-  <!-- ŞARKILAR -->
-  <section id="sarkilar" hidden>
-    <h2 class="gold">Şarkılar</h2>
-    <p class="lead">Sofra kurulurken arka planda ne çalacak?</p>
+  <div class="app card" id="game" hidden>
+    <p id="gdesc"></p>
+    <b id="gscore"></b>
+    <div class="row" id="gplay"></div>
+    <div class="row ans" id="gans"></div>
+    <div class="msg" id="gmsg" aria-live="polite"></div>
+    <div class="row"><button class="primary" id="gnext">Yeni soru</button></div>
+  </div>
 
-    <div class="song frame" id="sarkilar-biz">
-      <h3 class="gold">Şarkılarımız</h3>
-      <p>Süt kadar taze, kaymak kadar yoğun. Sesi açın, inekler de ritim tutsun.</p>
-      <div id="list-biz"></div>
-    </div>
+  <div class="grid" id="kurs" hidden>
+    <div class="card"><h3>Ali Kemal ile Ritim Kursu</h3><p>Yakında</p></div>
+    <div class="card"><h3>Betül Abla ile Kulak Kursu</h3><p>Yakında</p></div>
+    <div class="card"><h3>Ali Kemal ile LUFS Kursu</h3><p>Yakında</p></div>
+  </div>
+</section>
 
-    <div class="song frame" id="sarkilar-dj">
-      <h3 class="gold">dj. ali qafal a.k.a. prod by. zenox gücü fk</h3>
-      <p>Bas ağır, kaymak kalın. Kulaklar hazırsa kemerler bağlansın.</p>
-      <div id="list-dj"></div>
-    </div>
-  </section>
+<section id="sarkilar" hidden>
+  <h1>Şarkılar</h1>
+  <p class="lead">İki koleksiyon, tek sahne.</p>
+  <h2>Şarkılarımız</h2><small>Bizden çıkanlar.</small>
+  <div class="tracks" id="t-biz"></div>
+  <h2>dj. ali qafal a.k.a. prod by. zenox gücü fk</h2><small>Gece vardiyası.</small>
+  <div class="tracks" id="t-dj"></div>
+</section>
 </main>
-<footer>© Hoşon Sütçülük</footer>
 
 <script>
-/* ===== Şarkılar: MP3 yollarını buraya ekle, örn. 'sarkilar/dosya.mp3' ===== */
-const SARKILAR={biz:[],dj:[]};
+/* ===== ŞARKI LİSTESİ =====
+   ['biz' veya 'dj', 'Spotify/SoundCloud linki', 'ad (isteğe bağlı)', 'kapak görseli (isteğe bağlı)']
+   Örnek: ['biz','https://open.spotify.com/track/...'],  */
+const SARKILAR=[
+];
+
+const $=id=>document.getElementById(id);
+const all=s=>[...document.querySelectorAll(s)];
+const el=(tag,props,parent)=>{const e=Object.assign(document.createElement(tag),props);parent&&parent.appendChild(e);return e};
+const pick=(box,btn)=>[...box.children].forEach(b=>b.classList.toggle('on',b===btn));
+const rnd=n=>Math.floor(Math.random()*n);
+
+/* ===== Ses ===== */
+let ctx,out,nodes=[],timers=[],onEnd=null;
+function audio(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.connect(ctx.destination)}
+  ctx.resume();out.gain.value=+$('vol').value;return ctx;
+}
+$('vol').oninput=()=>{if(out)out.gain.value=+$('vol').value};
+function stop(){
+  timers.forEach(clearTimeout);timers=[];
+  nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];
+  const f=onEnd;onEnd=null;f&&f();
+}
+const later=(sec,f)=>timers.push(setTimeout(f,sec*1000));
+function noise(sec){
+  const b=ctx.createBuffer(1,ctx.sampleRate*sec,ctx.sampleRate),d=b.getChannelData(0);
+  let low=0;
+  for(let i=0;i<d.length;i++){const w=Math.random()*2-1;low=.97*low+.03*w;d[i]=(w*.3+low*2)*.12*Math.min(1,i/400,(d.length-i)/400)}
+  return b;
+}
+function playBuf(buf,fx,gain=1){
+  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf;g.gain.value=gain;
+  if(fx){s.connect(fx);fx.connect(g)}else s.connect(g);
+  g.connect(out);s.start();nodes.push(s);
+}
+/* davul döngüsü; ratio>1 ise sıkıştırılır, ortalama seviye orijinalle eşitlenir */
+function drums(ratio){
+  const sr=ctx.sampleRate,b=ctx.createBuffer(1,sr*4,sr),d=b.getChannelData(0);
+  let seed=1;const r=()=>(seed=seed*16807%2147483647)/1073741824-1;
+  for(let n=0;n<16;n++){
+    const at=n*sr/4|0;
+    for(let i=0;i<sr/4;i++){
+      const t=i/sr;let v=r()*Math.exp(-t*60)*(n%2?.05:.1);
+      if(n%4===0)v+=Math.sin(6.283*(50*t+2*(1-Math.exp(-t*30))))*Math.exp(-t*12)*.5;
+      if(n%4===2)v+=r()*Math.exp(-t*18)*.3;
+      d[at+i]+=v*Math.min(1,i/40);
+    }
+  }
+  if(ratio>1){
+    const rms=()=>Math.sqrt(d.reduce((s,v)=>s+v*v,0)/d.length),before=rms();
+    const att=Math.exp(-1/(sr*.004)),rel=Math.exp(-1/(sr*.12)),th=.06;let env=0;
+    for(let i=0;i<d.length;i++){
+      const a=Math.abs(d[i]),k=a>env?att:rel;env=k*env+(1-k)*a;
+      if(env>th)d[i]*=Math.pow(env/th,1/ratio-1);
+    }
+    const m=before/rms();for(let i=0;i<d.length;i++)d[i]*=m;
+  }
+  return b;
+}
+
+/* ===== Detone ===== */
+const SCALE=[0,2,4,5,7,9,11,12,14];
+let cents=50,ch=false,round,answered,heard,busy,score=0,total=0;
+for(let i=1;i<=6;i++)el('div',{className:'dot',textContent:i},$('dots'));
+function dui(){
+  const done=ch&&total===10&&answered;
+  $('dplay').disabled=busy||(ch&&round&&!done);
+  $('dplay').textContent=done?'Yeniden başla':busy?'Çalıyor…':!round?'Başla':ch?'Tek dinleme kullanıldı':'Tekrar dinle';
+  all('#dans button').forEach(b=>b.disabled=!heard||answered||busy);
+  $('dnext').hidden=!answered||done;
+  $('dpure').hidden=ch||!answered||round.idx<0;
+  $('dnext').disabled=$('dpure').disabled=busy;
+  $('dscore').textContent=ch?`Soru ${Math.min(total+(answered?0:1),10)}/10 · Doğru ${score}`:`Skor ${score}/${total}`;
+}
+function reset(){round=null;answered=heard=false;score=total=0;all('.dot').forEach(d=>d.className='dot');$('dmsg').textContent=ch?'Her melodi yalnız 1 kez çalar.':'Bir nota detone mu, yoksa temiz mi?';dui()}
+function newRound(){
+  let i=3+rnd(3);const root=55+rnd(8),notes=[];
+  for(let k=0;k<6;k++){notes.push(root+SCALE[i]);i=Math.max(0,Math.min(8,i+[-2,-1,1,2][rnd(4)]))}
+  const off=Math.random()<.5;
+  round={notes,idx:off?1+rnd(5):-1,c:off?cents*(rnd(2)?1:-1):0};
+  answered=heard=false;all('.dot').forEach(d=>d.className='dot');$('dmsg').textContent='Dinle…';
+}
+function melody(clean){
+  stop();audio();busy=true;
+  round.notes.forEach((m,k)=>{
+    const t=ctx.currentTime+.1+k*.5,g=ctx.createGain(),o=ctx.createOscillator();
+    o.type='triangle';o.frequency.value=440*2**((m-69)/12);o.detune.value=!clean&&k===round.idx?round.c:0;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.47);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+.5);nodes.push(o);
+    const d=$('dots').children[k];
+    later(.1+k*.5,()=>d.classList.add('lit'));later(.5+k*.5,()=>d.classList.remove('lit'));
+  });
+  onEnd=()=>{busy=false;heard=true;all('.dot').forEach(d=>d.classList.remove('lit'));dui()};
+  later(3.1,stop);dui();
+}
+$('dplay').onclick=()=>{if(ch&&total===10)reset();if(!round)newRound();melody()};
+$('dnext').onclick=()=>{newRound();melody()};
+$('dpure').onclick=()=>melody(true);
+all('#dans button').forEach((b,i)=>b.onclick=()=>{
+  const off=round.idx>=0,ok=(i===1)===off;
+  answered=true;total++;if(ok)score++;
+  if(off)$('dots').children[round.idx].classList.add('off');
+  $('dmsg').textContent=(ok?'Doğru! ':'Yanlış. ')+(off?`${round.idx+1}. nota ${cents} cent ${round.c>0?'yüksek':'alçak'}.`:'Melodi temizdi.')+(ch&&total===10?` Challenge bitti: ${score}/10.`:'');
+  dui();
+});
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();ch=!!b.dataset.m;pick($('mode'),b);reset()};
+$('level').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();cents=+b.dataset.c;pick($('level'),b);reset()};
+
+/* ===== Diğer oyunlar ===== */
+const HZ=[125,250,500,1000,2000,4000,8000],DB=[-6,-3,0,3,6],RATIO=[1,2,4,10];
+const GAMES={
+  pan:{desc:'Ses stereo alanın neresinden geliyor?',opts:['Sol %100','Sol %50','Orta','Sağ %50','Sağ %100'],
+    play:{'Dinle':a=>{const p=ctx.createStereoPanner();p.pan.value=[-1,-.5,0,.5,1][a];playBuf(noise(1),p)}}},
+  freq:{desc:'Hangi frekans yükseltildi?',opts:HZ.map(f=>f<1000?f+' Hz':f/1000+' kHz'),
+    play:{'Düz':()=>playBuf(noise(2)),'Yükseltilmiş':a=>{const f=ctx.createBiquadFilter();f.type='peaking';f.frequency.value=HZ[a];f.Q.value=1.5;f.gain.value=12;playBuf(noise(2),f)}}},
+  comp:{desc:'B döngüsü ne kadar sıkıştırılmış?',opts:['Yok','Hafif','Orta','Ağır'],
+    play:{'A (orijinal)':()=>playBuf(drums(1)),'B':a=>playBuf(drums(RATIO[a]))}},
+  gain:{desc:'B, A’ya göre kaç dB farklı?',opts:DB.map(d=>(d>0?'+':'')+d+' dB'),
+    play:{'A':()=>playBuf(noise(1),null,.8),'B':a=>playBuf(noise(1),null,.8*10**(DB[a]/20))}}
+};
+const stats={};
+let game,answer,locked;
+function question(){
+  stop();answer=rnd(GAMES[game].opts.length);locked=false;$('gmsg').textContent='';
+  all('#gans button').forEach(b=>{b.disabled=false;b.className=''});$('gnext').hidden=true;
+}
+function openGame(id){
+  game=id;const g=GAMES[id],s=stats[id]||(stats[id]=[0,0]);
+  $('gdesc').textContent=g.desc;$('gscore').textContent=`Skor ${s[0]}/${s[1]}`;
+  $('gplay').textContent=$('gans').textContent='';
+  Object.entries(g.play).forEach(([label,fn])=>el('button',{className:'primary',textContent:label,onclick:()=>{stop();audio();fn(answer)}},$('gplay')));
+  g.opts.forEach((o,i)=>el('button',{textContent:o,onclick:()=>{
+    if(locked)return;locked=true;stop();
+    s[1]++;if(i===answer)s[0]++;
+    all('#gans button').forEach((b,j)=>{b.disabled=true;b.className=j===answer?'right':j===i?'wrong':''});
+    $('gmsg').textContent=i===answer?'Doğru!':'Yanlış. Cevap: '+g.opts[answer];
+    $('gscore').textContent=`Skor ${s[0]}/${s[1]}`;$('gnext').hidden=false;
+  }},$('gans')));
+  question();
+}
+$('gnext').onclick=question;
+$('tabs').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;stop();pick($('tabs'),b);
+  const g=b.dataset.g;
+  $('detone').hidden=g!=='detone';$('kurs').hidden=g!=='kurs';$('game').hidden=!GAMES[g];
+  if(GAMES[g])openGame(g);
+};
+reset();
+
+/* ===== Ürünler ===== */
+Object.entries({
+  'Süt Çeşitleri':'Çiğ İnek Sütü|Pastörize Süt|Günlük Süt|Laktozsuz Süt|Organik Süt',
+  'Süt Ürünleri':'Peynir (Beyaz / Kaşar)|Yoğurt|Tereyağı|Kaymak|Ayran|Süt Tozu',
+  'Menüler':'Süt Menü|Ayran Menü|Kaymak Menü',
+  'Atıştırmalıklar':'Peynir Tabağı|Kaymak Bal|Tulum Peyniri|Çiftlik Yoğurdu|Tereyağı|Çoban Peyniri',
+  'İçecekler':'Süt|Ayran|Kefir|Sütlaç|Salep',
+  'Tatlılar':'Sütlaç|Kazandibi|Muhallebi|Keşkül'
+}).forEach(([t,items])=>{
+  const c=el('div',{className:'card'},$('urunler'));el('h3',{className:'gold',textContent:t},c);
+  const u=el('ul',{},c);items.split('|').forEach(i=>el('li',{textContent:i},u));
+});
+
+/* ===== Şarkı kartları ===== */
+['biz','dj'].forEach(k=>{
+  const box=$('t-'+k);
+  SARKILAR.filter(s=>s[0]===k).forEach(([,url,name,img])=>{
+    let host;try{host=new URL(url).hostname}catch(e){return}
+    const sp=/(^|\.)spotify\.com$/.test(host),sc=/(^|\.)soundcloud\.com$/.test(host);
+    if(!url.startsWith('https://')||!(sp||sc))return;
+    const a=el('a',{className:'track',href:url,target:'_blank',rel:'noopener'},box);
+    const cover=el('div',{className:'cover'},a),title=el('b',{textContent:name||'Dinle'},a);
+    el('small',{textContent:sp?'Spotify':'SoundCloud'},a);
+    const art=src=>cover.style.backgroundImage=`url("${encodeURI(src)}")`;
+    if(img)art(img);
+    /* ad ve kapağı servisten dene; gelmezse varsayılan kalır */
+    fetch((sp?'https://open.spotify.com/oembed?url=':'https://soundcloud.com/oembed?format=json&url=')+encodeURIComponent(url))
+      .then(r=>r.json()).then(j=>{if(!name&&j.title)title.textContent=j.title;if(!img&&j.thumbnail_url)art(j.thumbnail_url)}).catch(()=>{});
+  });
+  if(!box.children.length)for(let i=0;i<3;i++){const d=el('div',{className:'track'},box);el('div',{className:'cover'},d);el('b',{textContent:'Yakında'},d)}
+});
 
 /* ===== Menü + yönlendirme ===== */
-const $=id=>document.getElementById(id);
-const secs=['ana','urunler','kulak','sarkilar'];
-const sub=$('sub'),songbtn=$('songbtn');
-function drawer(open){
-  document.body.classList.toggle('open',open);
-  $('burger').setAttribute('aria-expanded',open);
-}
+function drawer(open){document.body.classList.toggle('open',open);$('burger').setAttribute('aria-expanded',open)}
 $('burger').onclick=()=>drawer(!document.body.classList.contains('open'));
 $('shade').onclick=()=>drawer(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
-document.querySelectorAll('#drawer nav a').forEach(a=>a.addEventListener('click',()=>{
-  if(a.getAttribute('href')===location.hash)route();
-  drawer(false);
-}));
-songbtn.onclick=()=>{
-  const o=!sub.classList.contains('open');
-  sub.classList.toggle('open',o);
-  songbtn.setAttribute('aria-expanded',o);
-  if(o&&!location.hash.startsWith('#sarkilar'))location.hash='sarkilar';
-};
+$('drawer').onclick=e=>{if(e.target.closest('a'))drawer(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 function route(){
-  const h=location.hash.slice(1)||'ana';
-  const s=h.startsWith('sarkilar')?'sarkilar':(secs.includes(h)?h:'ana');
-  secs.forEach(id=>$(id).hidden=id!==s);
-  document.querySelectorAll('#drawer nav [data-s]').forEach(n=>n.classList.toggle('on',n.dataset.s===s));
-  if(s==='sarkilar'){sub.classList.add('open');songbtn.setAttribute('aria-expanded',true)}
-  const t=$(h);
-  if(t&&h!==s)t.scrollIntoView({behavior:'smooth',block:'start'});
-  else window.scrollTo(0,0);
+  let h=location.hash.slice(1);
+  if(h==='urunler')h='hoson';
+  if(h.startsWith('sarkilar'))h='sarkilar';
+  if(!['hoson','kulak','sarkilar'].includes(h))h='ana';
+  stop();
+  all('main>section').forEach(s=>s.hidden=s.id!==h);
+  all('#drawer a').forEach(a=>a.classList.toggle('on',a.hash==='#'+h));
+  document.body.classList.toggle('hoson',h==='hoson');
+  document.title={ana:'Ana Sayfa',hoson:'Hoşon Sütçülük',kulak:'Kulak Geliştirme',sarkilar:'Şarkılar'}[h];
+  scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 route();
 
-/* ===== Şarkı listesi ===== */
-function liste(key,id){
-  const box=$(id),arr=SARKILAR[key];
-  if(!arr.length){const p=document.createElement('span');p.className='soon';p.textContent='Yakında';box.appendChild(p);return}
-  arr.forEach(f=>{
-    const d=document.createElement('div');d.className='track';
-    const b=document.createElement('b');
-    b.textContent=decodeURIComponent(f.split('/').pop()).replace(/\.mp3$/i,'').replace(/[_-]+/g,' ');
-    const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=f;
-    d.append(b,a);box.appendChild(d);
-  });
-}
-liste('biz','list-biz');liste('dj','list-dj');
-document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()}),true);
-
-/* ===== Kor / kıvılcım ===== */
+/* ===== Kor (yalnız Hoşon) ===== */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const c=$('embers'),x=c.getContext('2d');
-  let w,h,P=[];
-  function size(){w=c.width=innerWidth;h=c.height=innerHeight}
-  function mk(init){return{x:Math.random()*w,y:init?Math.random()*h:h+10,r:Math.random()*2.2+.6,v:Math.random()*.7+.25,dx:(Math.random()-.5)*.4,p:Math.random()*6.28,a:Math.random()*.5+.3}}
-  size();addEventListener('resize',size);
-  const n=Math.min(50,Math.floor(innerWidth/14)+14);
-  for(let i=0;i<n;i++)P.push(mk(true));
+  const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+  const P=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,v:Math.random()*.0012+.0004}));
   (function loop(){
-    x.clearRect(0,0,w,h);
-    P.forEach((q,i)=>{
-      q.y-=q.v;q.p+=.04;q.x+=q.dx+Math.sin(q.p)*.3;
-      if(q.y<-10)P[i]=mk(false);
-      const f=q.a*(.6+.4*Math.sin(q.p*2));
-      x.beginPath();x.arc(q.x,q.y,q.r,0,6.28);
-      x.fillStyle='rgba(255,'+(130+Math.floor(q.r*30))+',40,'+f+')';
-      x.shadowColor='#ff7a1a';x.shadowBlur=8;x.fill();
-    });
+    if(document.body.classList.contains('hoson')){
+      x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,150,40,.6)';
+      P.forEach(p=>{p.y-=p.v;if(p.y<0){p.y=1;p.x=Math.random()}x.beginPath();x.arc(p.x*c.width,p.y*c.height,p.r,0,6.28);x.fill()});
+    }
     requestAnimationFrame(loop);
   })();
-})();
-
-/* ===== Kulak antrenmanı ===== */
-(function(){
-  const CENTS={kolay:50,orta:25,zor:10};
-  const SCALE=[0,2,4,5,7,9,11,12,14];
-  const N=6,D=.5;
-  let ctx,level='kolay',round=null,answered=false,playing=false,heard=false;
-  let score=0,total=0,streak=0,best=0;
-  try{best=+localStorage.getItem('kulakBest')||0}catch(e){}
-  const dots=$('kdots');
-  for(let i=0;i<N;i++){const d=document.createElement('div');d.className='kdot';d.textContent=i+1;dots.appendChild(d)}
-  const rnd=n=>Math.floor(Math.random()*n);
-  const reset=()=>[...dots.children].forEach(d=>d.className='kdot');
-
-  function newRound(){
-    const root=55+rnd(8);
-    let i=3+rnd(3);const notes=[];
-    for(let k=0;k<N;k++){
-      notes.push(root+SCALE[i]);
-      i=Math.max(0,Math.min(SCALE.length-1,i+[-2,-1,1,2][rnd(4)]));
-    }
-    const off=Math.random()<.5;
-    round={notes,idx:off?1+rnd(N-1):-1,cents:off?CENTS[level]*(Math.random()<.5?-1:1):0};
-    answered=false;heard=false;reset();
-  }
-
-  function play(clean){
-    if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-    if(ctx.state==='suspended')ctx.resume();
-    const t0=ctx.currentTime+.1;
-    playing=true;ui();
-    round.notes.forEach((m,k)=>{
-      const c=(!clean&&k===round.idx)?round.cents:0;
-      const f=440*Math.pow(2,(m-69)/12);
-      const t=t0+k*D;
-      const g=ctx.createGain();g.connect(ctx.destination);
-      g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(.3,t+.02);
-      g.gain.exponentialRampToValueAtTime(.001,t+D*.95);
-      [['triangle',1,1],['sine',2,.3]].forEach(([type,mul,vol])=>{
-        const o=ctx.createOscillator(),og=ctx.createGain();
-        o.type=type;o.frequency.value=f*mul;o.detune.value=c;
-        og.gain.value=vol;o.connect(og);og.connect(g);
-        o.start(t);o.stop(t+D);
-      });
-      setTimeout(()=>{
-        const d=dots.children[k];d.classList.add('lit');
-        setTimeout(()=>d.classList.remove('lit'),D*800);
-      },(t-ctx.currentTime)*1000);
-    });
-    setTimeout(()=>{playing=false;heard=true;ui()},(t0-ctx.currentTime+N*D)*1000);
-  }
-
-  function ui(){
-    $('kplay').disabled=playing;
-    $('kplay').textContent=!round?'Başla':(playing?'Çalıyor…':'Tekrar dinle');
-    $('kclean').disabled=$('koff').disabled=!round||!heard||answered||playing;
-    $('knext').hidden=!answered;
-    $('kpure').hidden=!(answered&&round.idx>=0);
-    $('kpure').disabled=$('knext').disabled=playing;
-    $('ksc').textContent=score+'/'+total;
-    $('kst').textContent=streak;
-    $('kbs').textContent=best;
-  }
-  function msg(t,c){const m=$('kmsg');m.textContent=t;m.className=c||''}
-
-  function answer(guessOff){
-    const isOff=round.idx>=0,ok=guessOff===isOff;
-    answered=true;total++;
-    if(ok){score++;streak++;if(streak>best){best=streak;try{localStorage.setItem('kulakBest',best)}catch(e){}}}
-    else streak=0;
-    const pre=ok?'✓ Doğru! ':'✗ Yanlış. ';
-    if(isOff){
-      dots.children[round.idx].classList.add('off');
-      msg(pre+(round.idx+1)+'. nota '+Math.abs(round.cents)+' cent '+(round.cents>0?'yüksek':'alçak')+' çalındı.',ok?'ok':'bad');
-    }else msg(pre+'Melodi temizdi.',ok?'ok':'bad');
-    ui();
-  }
-
-  $('kplay').onclick=()=>{if(!round){newRound();msg('Dinle…')}play(false)};
-  $('kclean').onclick=()=>answer(false);
-  $('koff').onclick=()=>answer(true);
-  $('kpure').onclick=()=>play(true);
-  $('knext').onclick=()=>{newRound();msg('Dinle…');ui();play(false)};
-  $('klv').onclick=e=>{
-    const b=e.target.closest('button');if(!b||playing)return;
-    level=b.dataset.l;
-    [...$('klv').children].forEach(x=>x.classList.toggle('on',x===b));
-    round=null;answered=false;heard=false;reset();
-    msg('Seviye değişti. Başlamak için dinle.');ui();
-  };
-  ui();
 })();
 </script>
 </body>
