@@ -105,6 +105,42 @@ div.track:nth-child(3n) .cover{filter:hue-rotate(-60deg)}
 .dial::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#3a3f52,#0d0e13 75%);box-shadow:0 10px 22px rgba(0,0,0,.6)}
 .dial::after{content:"";position:absolute;left:calc(50% - 2px);top:15px;width:4px;height:20px;border-radius:2px;background:#fff;transform-origin:2px 33px;transform:rotate(calc(var(--t)*270deg - 135deg))}
 #spec{width:100%;height:180px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:ew-resize;touch-action:none}
+#kulak::before,#kurslar::before,#daw::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(116,92,255,.28),transparent 45%),radial-gradient(circle at 90% 75%,rgba(0,190,190,.18),transparent 45%)}
+#kurslar::before{background:radial-gradient(circle at 80% 15%,rgba(255,80,160,.25),transparent 45%),radial-gradient(circle at 10% 80%,rgba(116,92,255,.28),transparent 45%)}
+#daw::before{background:radial-gradient(circle at 20% 80%,rgba(0,220,170,.22),transparent 45%),radial-gradient(circle at 85% 10%,rgba(116,92,255,.3),transparent 45%)}
+#kulak>h1,#kurslar>h1,#daw>h1{font-size:clamp(3rem,14vw,7rem);letter-spacing:-.05em;line-height:1.05;overflow-wrap:anywhere;background:linear-gradient(120deg,#fff 20%,#b9a8ff 60%,#6fe3e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#daw>h1{font-size:clamp(2.4rem,10vw,5rem)}
+#kulak .app,#kurslar .card,#daw .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:22px;transition:opacity .7s,transform .4s,background .4s,box-shadow .4s,border-color .4s}
+#kurslar .card:hover,#daw .card:hover{transform:translateY(-6px);background:rgba(255,255,255,.1);box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 30px rgba(116,92,255,.3)}
+#kurslar .kurs-ana{border-color:#b9a8ff;box-shadow:0 0 40px rgba(116,92,255,.35);padding:2rem}
+#kurslar .card:not(.kurs-ana){padding:1.6rem}
+#kurslar .card:not(.kurs-ana) p{color:#6fe3e0;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;overflow:visible}
+#tabs button{white-space:normal;text-align:left;padding:1rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:.3s}
+#tabs button b{display:block;font-size:1.15rem}
+#tabs button small{color:var(--mute)}
+#tabs button:hover{transform:translateY(-4px);box-shadow:0 0 24px rgba(111,227,224,.3)}
+#tabs button.on{border-color:#6fe3e0;background:rgba(111,227,224,.12);color:var(--text);box-shadow:0 0 28px rgba(111,227,224,.4)}
+#dscore,#gscore{display:block;font-size:1.3rem;color:#6fe3e0;text-shadow:0 0 14px rgba(111,227,224,.7)}
+#dans .pill{flex:1;min-width:130px;padding:1rem;font-size:1.15rem;border-color:rgba(111,227,224,.5)}
+#dans .pill:not(:disabled):hover{box-shadow:0 0 20px rgba(111,227,224,.5)}
+#dtabs .on{background:#6fe3e0;border-color:#6fe3e0;color:#07201f}
+.tag{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#6fe3e0}
+#daw .card h3{margin:.3rem 0}
+.hero{text-align:center;padding:2rem 0 1.5rem}
+.hero h1{font-size:clamp(2.8rem,13vw,6rem);margin-bottom:1rem}
+.eyebrow{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
+.lead2{max-width:560px;margin:0 auto 1.4rem;color:#ffe9c9}
+.fire{background:linear-gradient(135deg,var(--gold),#e2541a);border-color:var(--gold);color:#2a0803;box-shadow:0 0 26px rgba(255,100,20,.6)}
+@keyframes flick{50%{filter:drop-shadow(0 2px 0 #4a1503) drop-shadow(0 0 28px rgba(255,150,30,.9))}}
+.hero .gold{animation:flick 2.4s infinite}
+#mtabs .on{background:linear-gradient(135deg,var(--gold),#e2541a);border-color:var(--gold);color:#2a0803}
+.cat h3{margin:2rem 0 .8rem;font-size:1.5rem}
+.mcard:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 0 36px rgba(255,120,20,.6)}
+.mcard .em{font-size:2rem}
+.mcard h4{color:var(--gold-l);font-size:1.1rem}
+.rv{transition:opacity .7s,transform .35s,box-shadow .35s}
+.rv:not(.in){opacity:0;transform:translateY(26px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -113,42 +149,44 @@ div.track:nth-child(3n) .cover{filter:hue-rotate(-60deg)}
 <button id="burger" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 <div id="shade"></div>
 <nav id="drawer" aria-label="Menü">
-  <a href="#ana">Ana Sayfa</a>
-  <a href="#hoson">Hoşon Sütçülük</a>
-  <a href="#kulak">Kulak Geliştirme</a>
-  <a href="#kurslar">Kurslar</a>
-  <a href="#sarkilar">Şarkılar</a>
+  <a href='#hoson'>Hoşon Sütçülük</a>
+  <a href='#kulak'>Kulak Geliştirme</a>
+  <a href='#kurslar'>Kurslar</a>
+  <a href='#daw'>DAW'lar ve Pluginler</a>
+  <a href='#sarkilar'>Şarkılar</a>
   <a href="https://kindnetai.com" target="_blank" rel="noopener">KindNet AI ↗</a>
 </nav>
 
 <main>
-<section id="ana">
-  <h1>Hoş geldiniz</h1>
-  <p class="lead">Nereden başlamak istersiniz?</p>
-  <div class="grid">
-    <a class="card" href="#hoson"><h3>Hoşon Sütçülük</h3><p>Afiş ve ürünler</p></a>
-    <a class="card" href="#kulak"><h3>Kulak Geliştirme</h3><p>Oyunlar ve kurslar</p></a>
-    <a class="card" href="#sarkilar"><h3>Şarkılar</h3><p>İki koleksiyon</p></a>
-    <a class="card" href="https://kindnetai.com" target="_blank" rel="noopener"><h3>KindNet AI ↗</h3><p>Yeni sekmede açılır</p></a>
+<section id='hoson' hidden>
+  <div class='hero'>
+    <p class='eyebrow'>Ateşte pişen tazelik</p>
+    <h1 class='gold'><span>Hoşon</span><span>Sütçülük</span></h1>
+    <p class='lead2'>Süt, kaymak, ayran, peynir ve tatlı. Hepsi alevin başında, hepsi sofraya hazır.</p>
+    <button class='primary fire' id='menuGit'>Menüye bak</button>
   </div>
-</section>
-
-<section id="hoson" hidden>
-  <h1 class="gold"><span>Hoşon</span><span>Sütçülük</span></h1>
-  <div class="card afis"><img src="afis.jpg" alt="Hoşon Sütçülük afişi"></div>
-  <div class="card joke"><h3 class="gold">Afişteki inek formda</h3><p>Pazıları görüyorsunuz. Sebebi belli, ikinci bir şey aramayın: süt içiyor. Siz de içebilirsiniz, ama pazı garantisi vermiyoruz.</p></div>
-  <h2 class="gold">Ürünlerimiz</h2>
-  <div class="grid" id="urunler"></div>
+  <div class='card afis rv'><img src='afis.jpg' alt='Hoşon Sütçülük afişi'></div>
+  <div class='card joke rv'><h3 class='gold'>Afişteki inek formda</h3><p>Pazıları görüyorsunuz. Sebebi belli, ikinci bir şey aramayın: süt içiyor. Siz de içebilirsiniz, ama pazı garantisi vermiyoruz.</p></div>
+  <h2 class='gold'>Menü</h2>
+  <div class='tabs' id='mtabs'></div>
+  <div id='urunler'></div>
+  <h2 class='gold'>Sofradan notlar</h2>
+  <div class='grid'>
+    <div class='card rv'><h3 class='gold'>Süt tadımı</h3><p>Bardağı iki elle tut, ilk yudumu ağzında bir saniye beklet. Bu bir şarap tadımı değil ama biz öyle davranıyoruz. Bıyık bırakmak serbest, kimse yargılamaz.</p></div>
+    <div class='card rv'><h3 class='gold'>Kahvaltı</h3><p>Peynir, kaymak, tereyağı, yanında sıcak ekmek. Ekmek sadece taşıyıcı, asıl yıldızlar masanın ortasında. Çay da refakatçi.</p></div>
+    <div class='card rv'><h3 class='gold'>Tatlı</h3><p>Sütlaç, kazandibi, muhallebi. Diyete yarın başlayacağız, ama yarın da aynısını söyleyeceğiz.</p></div>
+  </div>
+  <div class='card joke rv' style='margin-top:2rem'><h3 class='gold'>Sipariş ve iletişim</h3><p>Yakında</p></div>
 </section>
 
 <section id="kulak" hidden>
   <h1>Kulak Geliştirme</h1>
   <p class="warn">🎧 Kulaklık kullanın ve sesi kısık başlayın. Ses <input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Ses seviyesi"></p>
-  <div class="tabs" id="tabs"><button data-g="detone" class="on">Detone</button><button data-g="pan">Pan Pusulası</button><button data-g="freq">Frekans Avı</button><button data-g="comp">Sıkışma Dedektifi</button><button data-g="gain">Kaç dB?</button></div>
+  <div class='tabs' id='tabs'><button data-g='detone' class='on'><b>Detone</b><small>Temiz mi, detone mu?</small></button><button data-g='pan'><b>Pan Pusulası</b><small>Ses nerede duruyor?</small></button><button data-g='freq'><b>Frekans Avı</b><small>Yükselen bölgeyi bul</small></button><button data-g='comp'><b>Sıkışma Dedektifi</b><small>Kompresörü kulakla çöz</small></button><button data-g='gain'><b>Kaç dB?</b><small>Farkı sayıya çevir</small></button></div>
 
   <div class="app card" id="detone">
     <div class="row" id="mode"><button class="pill on" data-m="">Antrenman</button><button class="pill" data-m="1">Challenge (10 soru)</button></div>
-    <div class="row" id="level"><button class="pill on" data-c="50">50 cent</button><button class="pill" data-c="25">25 cent</button><button class="pill" data-c="10">10 cent</button></div>
+    <div class='row' id='level'><button class='pill on' data-c='50'>Kolay · 50 cent</button><button class='pill' data-c='25'>Orta · 25 cent</button><button class='pill' data-c='10'>Zor · 10 cent</button></div>
     <b id="dscore"></b>
     <div class="dots" id="dots"></div>
     <div class="row"><button class="primary" id="dplay">Başla</button></div>
@@ -168,8 +206,12 @@ div.track:nth-child(3n) .cover{filter:hue-rotate(-60deg)}
     <div class="row"><button class="primary" id="gcheck">Kontrol Et</button><button class="pill" id="gnext">Yeni soru</button></div>
   </div>
 
-  <h2 id="kurs-baslik" style="scroll-margin-top:5rem">Kurslar</h2>
-  <div class="grid" id="kurs">
+  </section>
+
+<section id='kurslar' hidden>
+  <h1>Kurslar</h1>
+  <p class='lead'>Knob'u rastgele çevirmeyi bırak. Duyarak öğren.</p>
+  <div class='grid' id='kurs'>
     <div class="card kurs-ana">
       <h3>Mix &amp; Mastering Kursu · 150 TL</h3>
       <p>Profesyonellerimizin verdiği bu kurs, “kaydım iyi ama neden yayındaki şarkılar gibi duyulmuyor?” sorusuna cevap arayanlar için. Knob'ları rastgele çevirmeyi bırakıp neyi, neden yaptığını duyarak öğrenmeye odaklanır.</p>
@@ -188,6 +230,13 @@ div.track:nth-child(3n) .cover{filter:hue-rotate(-60deg)}
     <div class="card"><h3>Betül Abla ile Kulak Kursu</h3><p>Yakında</p></div>
     <div class="card"><h3>Ali Kemal ile LUFS Kursu</h3><p>Yakında</p></div>
   </div>
+</section>
+
+<section id='daw' hidden>
+  <h1>DAW'lar ve Pluginler</h1>
+  <p class='lead'>Önce DAW'ı seç, sonra eklentileri tanı. Kategoriye göre filtrele.</p>
+  <div class='tabs' id='dtabs'></div>
+  <div class='grid' id='dgrid'></div>
 </section>
 
 <section id="sarkilar" hidden>
@@ -267,23 +316,20 @@ function compress(src,p){
 
 /* ===== Detone ===== */
 const SCALE=[0,2,4,5,7,9,11,12,14];
-let cents=50,ch=false,round,answered,heard,busy,score=0,total=0;
+let cents=50,ch=false,round,answered,heard,busy,score=0,total=0,streak=0;
 for(let i=1;i<=6;i++)el('div',{className:'dot',textContent:i},$('dots'));
 function dui(){
   const done=ch&&total===10&&answered;
   $('dplay').disabled=busy||(ch&&round&&!done);
   $('dplay').textContent=done?'Yeniden başla':busy?'Çalıyor…':!round?'Başla':ch?'Tek dinleme kullanıldı':'Tekrar dinle';
-  $('dcheck').disabled=!heard||busy;$('dcheck').hidden=answered;
+  $('dcheck').hidden=true;[...$('dans').children].forEach(b=>b.disabled=!heard||answered||busy);
   $('dnext').hidden=!answered||done;
   $('dpure').hidden=ch||!answered||round.idx<0;
   $('dnext').disabled=$('dpure').disabled=busy;
-  $('dscore').textContent=ch?`Soru ${Math.min(total+(answered?0:1),10)}/10 · Doğru ${score}`:`Skor ${score}/${total}`;
+  $('dscore').textContent=ch?`Soru ${Math.min(total+(answered?0:1),10)}/10 · Doğru ${score}`:`Skor ${score}/${total} · Seri ${streak}`;
 }
-/* detone knob'u: -50..+50 cent, 0 = temiz */
-const CENT=['cent','Sapma',-50,50,5,v=>v?(v>0?'+':'')+v+' cent':'Temiz'];
-let dg;
-function dknob(){$('dans').textContent='';dg={};knob(CENT,$('dans'),()=>answered,dg)}
-function reset(){dknob();round=null;answered=heard=false;score=total=0;all('.dot').forEach(d=>d.className='dot');$('dmsg').textContent=ch?'Her melodi yalnız 1 kez çalar.':'Bir nota detone mu, yoksa temiz mi?';dui()}
+function dknob(){$('dans').textContent='';[['Temiz',0],['Detone',1]].forEach(([t,v])=>el('button',{className:'pill',textContent:t,disabled:true,onclick:()=>ans(!!v)},$('dans')))}
+function reset(){dknob();round=null;answered=heard=false;score=total=streak=0;all('.dot').forEach(d=>d.className='dot');$('dmsg').textContent=ch?'Her melodi yalnız 1 kez çalar.':'Bir nota detone mu, yoksa temiz mi?';dui()}
 function newRound(){
   let i=3+rnd(3);const root=55+rnd(8),notes=[];
   for(let k=0;k<6;k++){notes.push(root+SCALE[i]);i=Math.max(0,Math.min(8,i+[-2,-1,1,2][rnd(4)]))}
@@ -307,15 +353,14 @@ function melody(clean){
 $('dplay').onclick=()=>{if(ch&&total===10)reset();if(!round)newRound();melody()};
 $('dnext').onclick=()=>{newRound();melody()};
 $('dpure').onclick=()=>melody(true);
-$('dcheck').onclick=()=>{
-  const off=round.idx>=0,g=dg.cent,c=round.c,ok=Math.sign(g)===Math.sign(c);
-  const puan=Math.max(0,Math.round(100-Math.abs(g-c)/cents*50));
-  answered=true;total++;if(ok)score++;
+function ans(g){
+  const off=round.idx>=0,ok=g===off;
+  answered=true;total++;
+  if(ok){score++;streak++}else streak=0;
   if(off)$('dots').children[round.idx].classList.add('off');
-  $('dmsg').textContent=`Doğru: ${off?`${round.idx+1}. nota `:''}${CENT[5](c)} · Tahmin: ${CENT[5](g)}\nYakınlık: ${puan}/100`+(ch&&total===10?` · Challenge bitti: ${score}/10`:'');
-  $('dmsg').style.whiteSpace='pre-line';
+  $('dmsg').textContent=(ok?'Doğru! ':'Yanlış. ')+(off?`${round.idx+1}. nota ${Math.abs(round.c)} cent ${round.c>0?'yüksek':'alçak'} çalındı.`:'Melodi temizdi.')+(ch&&total===10?` Challenge bitti: ${score}/10`:'');
   dui();
-};
+}
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();ch=!!b.dataset.m;pick($('mode'),b);reset()};
 $('level').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();cents=+b.dataset.c;pick($('level'),b);reset()};
 
@@ -437,17 +482,52 @@ $('tabs').onclick=e=>{
 reset();
 
 /* ===== Ürünler ===== */
-Object.entries({
-  'Süt Çeşitleri':'Çiğ İnek Sütü|Pastörize Süt|Günlük Süt|Laktozsuz Süt|Organik Süt',
-  'Süt Ürünleri':'Peynir (Beyaz / Kaşar)|Yoğurt|Tereyağı|Kaymak|Ayran|Süt Tozu',
-  'Menüler':'Süt Menü|Ayran Menü|Kaymak Menü',
-  'Atıştırmalıklar':'Peynir Tabağı|Kaymak Bal|Tulum Peyniri|Çiftlik Yoğurdu|Tereyağı|Çoban Peyniri',
-  'İçecekler':'Süt|Ayran|Kefir|Sütlaç|Salep',
-  'Tatlılar':'Sütlaç|Kazandibi|Muhallebi|Keşkül'
-}).forEach(([t,items])=>{
-  const c=el('div',{className:'card'},$('urunler'));el('h3',{className:'gold',textContent:t},c);
-  const u=el('ul',{},c);items.split('|').forEach(i=>el('li',{textContent:i},u));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const MENU={
+'Süt Çeşitleri':['🥛|Çiğ İnek Sütü|Çiftlik tadı, filtresiz heyecan.','🥛|Pastörize Süt|Sabahların sakin kahramanı.','🌅|Günlük Süt|Bugünün sütü, bugün sofrada.','✨|Laktozsuz Süt|Süt sevenlere kolay yol.','🌿|Organik Süt|Doğal tadı arayanlara.'],
+'Süt Ürünleri':['🧀|Peynir (Beyaz / Kaşar)|Kahvaltının asıl sahibi.','🥣|Yoğurt|Kaşık dik durursa kıvamdır.','🧈|Tereyağı|Ekmeğin en iyi arkadaşı.','☁️|Kaymak|Kalın, tok, iddialı.','🥛|Ayran|Köpüğü bol, itirazı yok.','🥄|Süt Tozu|Rafta bekler, lazım olunca gelir.'],
+'Menüler':['🔥|Süt Menü|Sütün başrolde olduğu doyurucu seçenek.','🔥|Ayran Menü|Ayran sevenlerin kendi menüsü.','🔥|Kaymak Menü|Kaymak sevenlerin ana durağı.'],
+'Atıştırmalıklar':['🧀|Peynir Tabağı|Dilim dilim keyif.','🍯|Kaymak Bal|Tatlıyla toku buluşturan altın vuruş.','🧀|Tulum Peyniri|Karakteri güçlü, sözü kesin.','🥣|Çiftlik Yoğurdu|Sade, gösterişsiz, etkili.','🧈|Tereyağı|Kendi başına da yaşar.','🧀|Çoban Peyniri|Sade ve dürüst tat.'],
+'İçecekler':['🥛|Süt|Soğuk ya da sıcak, hep doğru.','🥛|Ayran|Yaz kış serinletir.','🥤|Kefir|Ekşi ve iddialı.','🍮|Sütlaç|Kaşıkla yenir ama biz içecek sayıyoruz.','☕|Salep|Kış akşamlarının sıcak sarılması.'],
+'Tatlılar':['🍮|Sütlaç|Kaşıkta huzur.','🍮|Kazandibi|Yanık tadı kasıtlı, itiraz kabul etmiyoruz.','🍮|Muhallebi|Yumuşak, sakin, huzurlu.','🍮|Keşkül|Eski usul, kaşıkta zarif.']
+};
+['Tümü',...Object.keys(MENU)].forEach(n=>el('button',{className:'pill'+(n==='Tümü'?' on':''),textContent:n,onclick(e){pick($('mtabs'),e.currentTarget);all('.cat').forEach(c=>c.hidden=n!=='Tümü'&&c.dataset.c!==n)}},$('mtabs')));
+Object.entries(MENU).forEach(([t,items])=>{
+  const s=el('div',{className:'cat'},$('urunler'));s.dataset.c=t;
+  el('h3',{className:'gold',textContent:t},s);
+  const g=el('div',{className:'grid'},s);
+  items.forEach(i=>{const [em,n,d]=i.split('|'),c=el('div',{className:'card mcard rv'},g);el('div',{className:'em',textContent:em},c);el('h4',{textContent:n},c);el('p',{textContent:d},c)});
 });
+$('menuGit').onclick=()=>$('mtabs').scrollIntoView({behavior:'smooth'});
+
+/* ===== DAW ve pluginler ===== */
+const DAWLAR=[
+['Ableton Live','Session ve Arrangement görünümleriyle canlı performansta ve elektronik müzikte yaygın. Windows ve macOS.'],
+['FL Studio','Pattern tabanlı step sequencer ve piano roll ile bilinir; beat yapımında çok kullanılır. Windows ve macOS.'],
+['Logic Pro','Apple tarafından geliştirilen, zengin sanal enstrüman ve efekt kütüphanesi sunan DAW. Yalnızca Apple cihazlarında.'],
+['Reaper','Hafif ve çok özelleştirilebilir; script ve eklentilerle genişler. Windows, macOS ve Linux.'],
+['Pro Tools','Avid tarafından geliştirilir; stüdyolarda kayıt ve miks için yaygın kullanılır. Windows ve macOS.']
+];
+const PLG=[
+['EQ','Frekans dengesini şekillendirir: bas, orta ve tizleri ayrı ayrı yükseltir ya da kısar.','Çamurlu sesi temizlerken, enstrümanlara yer açarken, sert tizi yumuşatırken.'],
+['Kompresör','Yüksek ve alçak ses arasındaki farkı daraltır, dinamiği kontrol eder.','Vokali sabitlerken, davula yumruk katarken, miksi bir arada tutarken.'],
+['Reverb','Sese oda, salon ya da mekan hissi verir.','Vokale derinlik katarken, kuru sesi doğallaştırırken, atmosfer yaratırken.'],
+['Delay','Sesin zaman gecikmeli tekrarlarını üretir.','Vokale ya da gitara ritmik yankı eklerken, sesi bulandırmadan derinlik isterken.'],
+['Limiter','Sesin belirlenen tavanı aşmasını engeller, seviyeyi güvenle yükseltir.','Mastering sonunda ses yüksekliğini artırırken, kırpılmayı önlerken.'],
+['Sentezleyici','Osilatör, filtre ve zarflarla sıfırdan ses üretir.','Bas, lead ve pad sesleri tasarlarken.']
+];
+const ITEMS=[...DAWLAR.map(([n,d])=>[`DAW'lar`,n,d,'']),...PLG.map(([n,d,w])=>[n,n,d,w])];
+const drawDaw=f=>{
+  $('dgrid').textContent='';
+  ITEMS.filter(i=>f==='Tümü'||i[0]===f).forEach(([c,n,d,w])=>{
+    const k=el('div',{className:'card'},$('dgrid'));
+    el('span',{className:'tag',textContent:w?'Plugin':'DAW'},k);el('h3',{textContent:n},k);el('p',{textContent:d},k);
+    if(w){const p=el('p',{},k);el('b',{textContent:'Ne zaman: '},p);p.append(w)}
+  });
+};
+['Tümü',`DAW'lar`,'EQ','Kompresör','Reverb','Delay','Limiter','Sentezleyici'].forEach(n=>el('button',{className:'pill'+(n==='Tümü'?' on':''),textContent:n,onclick(e){pick($('dtabs'),e.currentTarget);drawDaw(n)}},$('dtabs')));
+drawDaw('Tümü');
+all('.rv,#kurslar .card').forEach(x=>{x.classList.add('rv');io.observe(x)});
 
 /* ===== Şarkı kartları ===== */
 ['biz','dj'].forEach(k=>{
@@ -487,15 +567,13 @@ function route(){
   let h=location.hash.slice(1);
   if(h==='urunler')h='hoson';
   if(h.startsWith('sarkilar'))h='sarkilar';
-  const kurs=h==='kurslar';if(kurs)h='kulak';
-  if(!['ana','hoson','kulak','sarkilar'].includes(h))h='hoson';
+  if(!['hoson','kulak','kurslar','daw','sarkilar'].includes(h))h='hoson';
   stop();
   all('main>section').forEach(s=>s.hidden=s.id!==h);
-  all('#drawer a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(kurs?'kurslar':h)));
+  all('#drawer a').forEach(a=>a.classList.toggle('on',a.hash==='#'+h));
   document.body.classList.toggle('hoson',h==='hoson');
-  document.title={ana:'Ana Sayfa',hoson:'Hoşon Sütçülük',kulak:'Kulak Geliştirme',sarkilar:'Şarkılar'}[h];
+  document.title={hoson:'Hoşon Sütçülük',kulak:'Kulak Geliştirme',kurslar:'Kurslar',daw:`DAW'lar ve Pluginler`,sarkilar:'Şarkılar'}[h];
   scrollTo(0,0);
-  if(kurs)$('kurs-baslik').scrollIntoView();
 }
 addEventListener('hashchange',route);
 route();
