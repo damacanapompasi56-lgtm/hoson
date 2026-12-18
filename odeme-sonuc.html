@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödeme sonucu</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0c10;color:#eceef3;font-family:system-ui,sans-serif;text-align:center;padding:1rem}
+h1{margin:0 0 .6rem}p{color:#969bab;max-width:420px;margin:0 auto 1.4rem}
+a{display:inline-block;padding:.8rem 1.6rem;border-radius:99px;background:#a9b8ff;color:#10142a;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">Ödeme sonucu</h1>
+  <p id="m"></p>
+  <a href="/#kurslar" target="_top">Siteye dön</a>
+</main>
+<script>
+var ok=new URLSearchParams(location.search).get('s')==='ok';
+document.getElementById('t').textContent=ok?'Ödemen alındı':'Ödeme tamamlanamadı';
+document.getElementById('m').textContent=ok?'Teşekkürler. Ödemen PayTR tarafından işleniyor.':'Ödeme alınamadı. Kartından para çekilmedi ise tekrar deneyebilirsin.';
+</script>
+</body>
+</html>

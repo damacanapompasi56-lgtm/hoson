@@ -127,6 +127,15 @@ div.track:nth-child(3n) .cover{filter:hue-rotate(-60deg)}
 #dtabs .on{background:#6fe3e0;border-color:#6fe3e0;color:#07201f}
 .tag{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#6fe3e0}
 #daw .card h3{margin:.3rem 0}
+#game[data-g='comp'] .dial{transform:scale(1.7);margin:3rem}
+#pay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:1rem;overflow-y:auto}
+.paybox{position:relative;width:min(560px,100%);max-height:92vh;overflow-y:auto;background:#12141c;border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:1.4rem;margin:auto}
+.paybox h3{margin:0 2rem .8rem 0}
+#payx{position:absolute;top:.6rem;right:.8rem;font-size:1.3rem;padding:.3rem .6rem}
+#payform{display:flex;flex-direction:column;gap:.7rem}
+#payform small{color:var(--mute)}
+#payform input{padding:.8rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+#paytriframe{width:100%;border:0;min-height:520px}
 .hero{text-align:center;padding:2rem 0 1.5rem}
 .hero h1{font-size:clamp(2.8rem,13vw,6rem);margin-bottom:1rem}
 .eyebrow{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
@@ -249,6 +258,22 @@ div.track:nth-child(3n) .cover{filter:hue-rotate(-60deg)}
 </section>
 </main>
 
+<div id='pay' hidden role='dialog' aria-modal='true' aria-label='Güvenli ödeme'>
+  <div class='paybox'>
+    <button id='payx' aria-label='Kapat'>✕</button>
+    <h3>Mix &amp; Mastering Kursu · 150 TL</h3>
+    <form id='payform'>
+      <small>Kart bilgileri bu sitede girilmez; ödeme PayTR güvenli penceresinde alınır.</small>
+      <input id='payname' placeholder='Ad Soyad' autocomplete='name' maxlength='60' required>
+      <input id='payemail' type='email' placeholder='E-posta' autocomplete='email' maxlength='100' required>
+      <input id='payphone' type='tel' placeholder='Telefon' autocomplete='tel' maxlength='20' required>
+      <button class='primary' id='paygo'>Ödemeye geç</button>
+    </form>
+    <div id='payframe'></div>
+    <p class='msg' id='paymsg' aria-live='polite'></p>
+  </div>
+</div>
+
 <script>
 /* ===== ŞARKI LİSTESİ =====
    ['biz' veya 'dj', 'Spotify/SoundCloud linki', 'ad (isteğe bağlı)', 'kapak görseli (isteğe bağlı)']
@@ -287,7 +312,7 @@ function music(){
   const hz=m=>440*2**((m-69)/12),sin=(f,t)=>Math.sin(6.283*f*t),hiss=()=>Math.random()*2-1;
   [[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62]].forEach(([bass,...chord],bar)=>{
     const s=bar*2;
-    chord.forEach(m=>add(s,2,t=>{let v=0;for(let h=1;h<=8;h++)v+=sin(hz(m)*h,t)/h;return v*.06*Math.exp(-t*.7)}));
+    (game==='comp'?[]:chord).forEach(m=>add(s,2,t=>{let v=0;for(let h=1;h<=8;h++)v+=sin(hz(m)*h,t)/h;return v*.06*Math.exp(-t*.7)}));
     for(let k=0;k<4;k++){
       const at=s+k*.5;
       add(at,.45,t=>(sin(hz(bass),t)+.4*sin(hz(bass)*2,t))*.3*Math.exp(-t*3));
@@ -374,14 +399,16 @@ const ms=v=>v+' ms';
 const GAMES={
   pan:{desc:'İşlenmiş ses stereoda nerede?',k:[['pan','Pan',-100,100,5,panf]]},
   freq:{desc:'Hangi frekans yükseltildi? Spektrumda sürükleyip seç.',k:[]},
-  comp:{desc:'Kompresör ayarlarını kulağınla bul.',k:[['th','Threshold',-30,-6,1,dbf],['ratio','Ratio',2,10,.5,v=>v+':1'],['att','Attack',1,100,1,ms,true],['rel','Release',30,600,10,ms,true]]},
+  comp:{desc:'Rastgele uygulanan sıkıştırmayı knob\'u sürükleyerek eşleştir.',k:[['amt','Sıkıştırma',0,100,1,v=>String(v)]]},
   gain:{desc:'İşlenmiş ses kaç dB farklı?',k:[['db','Gain',-12,12,1,dbf]]}
 };
 const scale=([,,min,max,step,,log],t)=>Math.round((log?min*(max/min)**t:min+(max-min)*t)/step)*step;
 const pos=([,,min,max,,,log],v)=>log?Math.log(v/min)/Math.log(max/min):(v-min)/(max-min);
 const F=t=>60*200**t;
 const stats={};
-let game,answer,guess={},done,dry,an,ab,side=0,playing=false;
+/* tek knob: sıkıştırma 0-100 -> threshold ve ratio; attack/release sabit */
+const cmap=a=>({th:-6-a*.24,ratio:1+a*.09,att:10,rel:150});
+let game,answer,guess={},done,dry,dryG,an,ab,side=0,playing=false;
 
 function knob(k,parent=$('knobs'),locked=()=>done,into=guess){
   const [key,label]=k,box=el('div',{className:'knob'},parent);
@@ -399,12 +426,12 @@ function knob(k,parent=$('knobs'),locked=()=>done,into=guess){
 }
 function mix(){if(ab)ab.forEach((g,i)=>g.gain.value=i===side?1:0);[...$('ab').children].forEach((b,i)=>b.classList.toggle('on',i===side))}
 function play(){
-  stop();audio();dry=dry||music();
+  stop();audio();if(dryG!==game){dry=music();dryG=game}
   an=an||Object.assign(ctx.createAnalyser(),{fftSize:8192,smoothingTimeConstant:.85});
   const at=ctx.currentTime+.05;
   ab=[0,1].map(i=>{
     const s=ctx.createBufferSource(),g=ctx.createGain();let fx;
-    s.loop=true;s.buffer=i&&game==='comp'?compress(dry,answer):dry;
+    s.loop=true;s.buffer=i&&game==='comp'?compress(dry,cmap(answer.amt)):dry;
     if(game==='pan'){fx=ctx.createStereoPanner();fx.pan.value=i?answer.pan/100:0}
     if(i&&game==='gain'){fx=ctx.createGain();fx.gain.value=10**(answer.db/20)}
     if(i&&game==='freq'){fx=ctx.createBiquadFilter();fx.type='peaking';fx.frequency.value=answer.f;fx.Q.value=2;fx.gain.value=10}
@@ -420,13 +447,14 @@ function question(){
   const g=GAMES[game];
   answer={};g.k.forEach(k=>answer[k[0]]=scale(k,Math.random()));
   if(game==='gain'&&Math.abs(answer.db)<2)answer.db=rnd(2)?6:-6;
+  if(game==='comp'&&answer.amt<20)answer.amt+=20+rnd(40);
   if(game==='freq')answer.f=F(.05+Math.random()*.9);
   g.k.forEach(k=>knob(k));mix();
   $('gcheck').hidden=false;$('gnext').hidden=true;
 }
 function openGame(id){
   game=id;const s=stats[id]||(stats[id]=[0,0]);
-  $('gdesc').textContent=GAMES[id].desc;$('gscore').textContent=s[1]?`Ortalama ${Math.round(s[0]/s[1])} · ${s[1]} soru`:'';
+  $('game').dataset.g=id;$('gdesc').textContent=GAMES[id].desc;$('gscore').textContent=s[1]?`Ortalama ${Math.round(s[0]/s[1])} · ${s[1]} soru`:'';
   $('spec').hidden=id!=='freq';question();
 }
 function check(){
@@ -556,6 +584,27 @@ all('.rv,#kurslar .card').forEach(x=>{x.classList.add('rv');io.observe(x)});
 });
 
 if(ODEME_LINKI.startsWith('https://'))Object.assign($('satin'),{href:ODEME_LINKI,target:'_blank',rel:'noopener',textContent:'Satın Al'});
+
+/* ===== Site içi ödeme: PayTR iFrame. Anahtarlar yalnız Netlify ortam değişkenlerinde ===== */
+const FN='/.netlify/functions/paytr-token';
+let payReady=false;
+fetch(FN).then(r=>r.ok?r.json():{}).then(j=>{if(j.ready){payReady=true;Object.assign($('satin'),{textContent:'Satın Al',href:'#kurslar',target:'',rel:''})}}).catch(()=>{});
+$('satin').onclick=e=>{if(!payReady)return;e.preventDefault();$('payform').hidden=false;$('payframe').textContent='';$('paymsg').textContent='';$('pay').hidden=false;document.body.style.overflow='hidden';$('payname').focus()};
+function closePay(){if($('pay').hidden)return;$('pay').hidden=true;$('payframe').textContent='';document.body.style.overflow=''}
+$('payx').onclick=closePay;
+addEventListener('keydown',e=>{if(e.key==='Escape')closePay()});
+$('payform').onsubmit=async e=>{
+  e.preventDefault();const b=$('paygo');b.disabled=true;$('paymsg').textContent='Güvenli ödeme penceresi hazırlanıyor…';
+  try{
+    const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('payname').value,email:$('payemail').value,phone:$('payphone').value})});
+    const j=await r.json();if(!r.ok||!j.token)throw new Error(j.error||'hata');
+    $('payform').hidden=true;$('paymsg').textContent='';$('payframe').textContent='';
+    el('iframe',{id:'paytriframe',src:'https://www.paytr.com/odeme/guvenli/'+j.token,scrolling:'no'},$('payframe'));
+    const rs=()=>window.iFrameResize&&iFrameResize({},'#paytriframe');
+    window.iFrameResize?rs():el('script',{src:'https://www.paytr.com/js/iframeResizer.min.js',onload:rs},document.head);
+  }catch(x){$('paymsg').textContent='Ödeme şu an başlatılamadı. Lütfen kontrol edip tekrar dene.'}
+  b.disabled=false;
+};
 
 /* ===== Menü + yönlendirme ===== */
 function drawer(open){document.body.classList.toggle('open',open);$('burger').setAttribute('aria-expanded',open)}
