@@ -253,7 +253,7 @@ div.track:nth-child(3n) .cover{filter:hue-rotate(-60deg)}
   <p class="lead">İki koleksiyon, tek sahne.</p>
   <h2>Şarkılarımız</h2><small>Bizden çıkanlar.</small>
   <div class="tracks" id="t-biz"></div>
-  <h2>dj. ali qafal a.k.a. prod by. zenox gücü fk</h2><small>Gece vardiyası.</small>
+  <h2>dj. ali qafal a.k.a. prod by. zenox gücü fk</h2>
   <div class="tracks" id="t-dj"></div>
 </section>
 </main>
@@ -282,6 +282,7 @@ const SARKILAR=[
   ['biz','https://open.spotify.com/track/3mDSTVpGopCk1f4ei08tCJ','Mix & Mastering: Betül Abla'],
   ['biz','https://open.spotify.com/track/2Edd7cNSZsana1VQzMgjS0','Klip Yönetmeni: Ali Qafal'],
   ['biz','https://open.spotify.com/track/3F5Qcy97H4rxJftXqPQfUx'],
+  ['dj','https://open.spotify.com/track/5GXcDjhSfmEtpMFCvzpl3G'],
 ];
 /* Kurs ödeme linki (https://...). Boşsa buton "Ödeme yakında" yazar. */
 const ODEME_LINKI='';
@@ -580,7 +581,6 @@ all('.rv,#kurslar .card').forEach(x=>{x.classList.add('rv');io.observe(x)});
     fetch((sp?'https://open.spotify.com/oembed?url=':'https://soundcloud.com/oembed?format=json&url=')+encodeURIComponent(url))
       .then(r=>r.json()).then(j=>{if(!name&&j.title)title.textContent=j.title;if(!img&&j.thumbnail_url)art(j.thumbnail_url)}).catch(()=>{});
   });
-  if(!box.children.length)for(let i=0;i<3;i++){const d=el('div',{className:'track'},box);el('div',{className:'cover'},d);el('b',{textContent:'Yakında'},d)}
 });
 
 if(ODEME_LINKI.startsWith('https://'))Object.assign($('satin'),{href:ODEME_LINKI,target:'_blank',rel:'noopener',textContent:'Satın Al'});
